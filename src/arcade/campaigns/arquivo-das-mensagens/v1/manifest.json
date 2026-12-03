@@ -10,7 +10,7 @@
     "Elementos da comunicação",
     "Funções da linguagem"
   ],
-  "status": "draft",
+  "status": "published",
   "sources": [
     { "path": "conteudos/portugues/tipologia-textual/teoria.md", "description": "TT-01 a TT-09 e habilidades TT-H01 a TT-H06" },
     { "path": "conteudos/portugues/tipologia-textual/exemplos.md", "description": "Exemplos T01 a T15, usados como exemplos resolvidos nas lições" },

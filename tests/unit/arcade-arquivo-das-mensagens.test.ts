@@ -117,23 +117,23 @@ const SECRET_KEYS = ['"accepted"', '"targets"', '"acceptable"', '"cells"', '"cor
 // ===== Conteúdo =====
 
 describe('O Arquivo das Mensagens: conteúdo', () => {
-  it('é válida, está registrada como rascunho e com os arquivos públicos no lugar', () => {
+  it('é válida, está publicada e com os arquivos públicos no lugar', () => {
     expect(arquivo.validate()).toEqual([]);
-    expect(manifest.status).toBe('draft');
+    expect(manifest.status).toBe('published');
     expect(manifest.version).toBe(1);
     expect(campaignDefinitions).toContain(arquivo as unknown as CampaignDefinition);
 
     const registry = createRegistry(campaignDefinitions, {
       enableDemo: true,
-      allowDrafts: true,
+      allowDrafts: false,
       publicDir: path.resolve('src/public'),
     });
     expect(registry.diagnostics).toEqual([]);
     expect(registry.current('arquivo-das-mensagens')?.manifest.title).toBe('O Arquivo das Mensagens');
 
-    // Sem allowDrafts, o rascunho não aparece no catálogo.
-    const published = createRegistry(campaignDefinitions, { enableDemo: true, allowDrafts: false });
-    expect(published.current('arquivo-das-mensagens')).toBeUndefined();
+    // Publicada: aparece mesmo sem allowDrafts e sem a demonstração.
+    const published = createRegistry(campaignDefinitions, { enableDemo: false, allowDrafts: false });
+    expect(published.current('arquivo-das-mensagens')?.manifest.status).toBe('published');
   });
 
   it('tem pelo menos 36 desafios distintos, 12 itens finais inéditos (com variantes) e revisões próprias', () => {

@@ -38,7 +38,7 @@ Gerar questões no ChatGPT ─► Importar o .md ─► Escolher opções ─►
 - A prova tem cronômetro, tempo limite opcional, 10 questões por página, mapa de questões e salvamento automático das respostas.
 - No fim, o relatório mostra nota, acertos, erros, tempo e as questões erradas com a resposta marcada e a correta.
 - O usuário pode juntar **vários simulados numa prova só** e organizar os seus simulados em **pastas**.
-- O **Arcade** oferece jogos de estudo em **campanhas** com fases, desafios corrigidos no servidor, XP e nível. As campanhas são escritas em código e publicadas com o sistema; hoje só existe uma **demonstração** fictícia publicada e uma campanha de Português em **rascunho**, *O Arquivo das Mensagens*, que só aparece com `ARCADE_DRAFTS=true` fora de produção ([seção 6.9](#69-arcade-arcade) e [seção 9.6](#96-arcade)).
+- O **Arcade** oferece jogos de estudo em **campanhas** com fases, desafios corrigidos no servidor, XP e nível. As campanhas são escritas em código e publicadas com o sistema; hoje existem uma **demonstração** fictícia e uma campanha de Português publicada, *O Arquivo das Mensagens* ([seção 6.9](#69-arcade-arcade) e [seção 9.6](#96-arcade)).
 - O **administrador** cadastra os usuários e monta os grupos de estudo. Ele não vê questões nem resultados de ninguém.
 - Todos os dados pessoais e todo o conteúdo das questões ficam **criptografados** no banco e no disco.
 
@@ -616,7 +616,7 @@ Exemplo: prova de 25 questões com 7 em branco → páginas 1 e 2 com as 18 resp
 - Embaralhamentos usam uma semente da partida: a ordem não muda ao recarregar.
 - Uma campanha pode definir a própria contagem de pontos (por exemplo, para não somar revisões); o servidor só garante que fique entre 0 e o máximo.
 
-**O Arquivo das Mensagens (rascunho)**
+**O Arquivo das Mensagens**
 - Investigação em uma cidade medieval fictícia sobre tipologia e gêneros textuais, elementos da comunicação e funções da linguagem, com base só em `conteudos/portugues/tipologia-textual/` e `conteudos/portugues/funcoes-da-linguagem/`.
 - Três fases: **Arquivo desordenado**, **Rede de mensageiros** e **O dossiê final**. Cada uma começa por uma **lição** com exemplos resolvidos das fontes; segue com **prática guiada** (3 tentativas) e **prática autônoma** (2 tentativas), com retorno que cita a regra (TT-xx, FL-xx) e dá uma pista para cada item errado; e termina com **revisão**: um caso inédito para cada tema errado na 1ª tentativa.
 - Além das mecânicas comuns, tem duas próprias: **seleção de evidências** (marcar os trechos que sustentam a resposta; trecho errado desconta) e **ficha** (preencher colunas como gênero, tipo e função para cada documento; numa delas dá para arrastar os fragmentos até pastas, com listas de seleção como alternativa).
@@ -728,7 +728,7 @@ O sistema **não** tem hoje:
 - edição de questões dentro do sistema (para corrigir, importa-se um arquivo novo);
 - pausa do cronômetro;
 - exportação de relatórios;
-- no Arcade: campanhas de matérias reais publicadas (há uma em rascunho), criação ou edição de campanhas pela tela, IA em tempo de execução, ranking, multiplayer, compartilhamento de campanhas por grupos, loja, inventário, missões diárias, notificações, revisão espaçada e motor gráfico. A tela de partida não funciona sem JavaScript.
+- no Arcade: campanhas de outras matérias (só há a de Português), criação ou edição de campanhas pela tela, IA em tempo de execução, ranking, multiplayer, compartilhamento de campanhas por grupos, loja, inventário, missões diárias, notificações, revisão espaçada e motor gráfico. A tela de partida não funciona sem JavaScript.
 
 ---
 

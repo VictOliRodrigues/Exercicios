@@ -53,7 +53,7 @@ No Windows, rode os testes com o diretório atual em `D:\...` (letra do drive ma
 
 Jogos de estudo em campanhas. Cada campanha é código versionado em `src/arcade/campaigns/<id>/v<versão>/`, criado pelo Claude Code a partir das fontes em [conteudos/](conteudos/README.md), e só existe no sistema depois de commit, build e deploy. O passo a passo para criar e versionar campanhas está no [CLAUDE.md](CLAUDE.md), seção "Campanhas do Arcade".
 
-Hoje há a campanha `demo`, fictícia, para testar o motor (o XP dela fica separado e não entra no nível nem nas estatísticas de estudo), e `arquivo-das-mensagens`, de Português, em **rascunho**.
+Hoje há a campanha `demo`, fictícia, para testar o motor (o XP dela fica separado e não entra no nível nem nas estatísticas de estudo), e `arquivo-das-mensagens`, de Português, **publicada**.
 
 | Variável | Padrão | O que faz |
 |---|---|---|
@@ -62,7 +62,7 @@ Hoje há a campanha `demo`, fictícia, para testar o motor (o XP dela fica separ
 
 Para testar a demonstração localmente: `npm run db:migrate` (cria as tabelas `arcade_*`), `npm run dev`, entre com um **usuário comum** (o admin não joga), abra **Arcade** no menu e inicie "Laboratório Arcade". O manual na própria cena traz as regras fictícias; o gabarito fica em [challenges.json](src/arcade/campaigns/demo/v1/challenges.json) e a estrutura da campanha em [README.md](src/arcade/campaigns/demo/v1/README.md).
 
-Para jogar o rascunho *O Arquivo das Mensagens*: ponha `ARCADE_DRAFTS=true` no `.env`, rode `npm run dev`, entre com um usuário comum e inicie a campanha no **Arcade**. A estrutura, as fontes, o mapa de desafios e as limitações estão no [README da campanha](src/arcade/campaigns/arquivo-das-mensagens/v1/README.md).
+Para jogar *O Arquivo das Mensagens*: rode `npm run dev`, entre com um usuário comum e inicie a campanha no **Arcade**. A estrutura, as fontes, o mapa de desafios e as limitações estão no [README da campanha](src/arcade/campaigns/arquivo-das-mensagens/v1/README.md).
 
 No início, o servidor registra no log as campanhas carregadas e as recusadas por manifesto ou desafios inválidos. Uma campanha inválida não derruba o sistema: ela só não aparece.
 

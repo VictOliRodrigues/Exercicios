@@ -8,13 +8,13 @@ import { rightAnswer, wrongAnswer } from '../helpers/arquivo.js';
 import { fixtures, PASSWORD } from '../helpers/fixtures.js';
 import { buildTestApp, csrfFrom, login, resetTables } from '../helpers/test-app.js';
 
-// "O Arquivo das Mensagens" pela API, como o navegador joga: rascunho só com ARCADE_DRAFTS=true.
+// "O Arquivo das Mensagens" pela API, como o navegador joga. Publicada: não depende de ARCADE_DRAFTS.
 
 let ctx: Awaited<ReturnType<typeof buildTestApp>>;
 const { loggedUser, postForm } = fixtures(() => ctx);
 
 beforeAll(async () => {
-  ctx = await buildTestApp({ ARCADE_DRAFTS: 'true' });
+  ctx = await buildTestApp();
 });
 
 afterAll(async () => {
@@ -122,9 +122,13 @@ const xpOf = async (userId: string) =>
 const rewardCount = async (userId: string) =>
   (await ctx.db.select().from(arcadeRewards).where(eq(arcadeRewards.userId, userId))).length;
 
-describe('O Arquivo das Mensagens (rascunho)', () => {
-  it('sem ARCADE_DRAFTS, o rascunho não aparece nem pode ser iniciado', async () => {
-    const plain = await buildTestApp({ ENCRYPTION_KEY: ctx.env.ENCRYPTION_KEY });
+describe('O Arquivo das Mensagens', () => {
+  it('publicada, aparece e pode ser aberta sem ARCADE_DRAFTS nem a demonstração', async () => {
+    const plain = await buildTestApp({
+      ENCRYPTION_KEY: ctx.env.ENCRYPTION_KEY,
+      ARCADE_DRAFTS: 'false',
+      ARCADE_DEMO: 'false',
+    });
     try {
       // Mesmo banco e mesma chave: o usuário criado aqui entra nos dois apps.
       await loggedUser('Ana Souza', 'ana@exemplo.com');
@@ -132,14 +136,14 @@ describe('O Arquivo das Mensagens (rascunho)', () => {
       await login(user, 'ana@exemplo.com', PASSWORD);
       const catalog = await user.get('/arcade');
       expect(catalog.status).toBe(200);
-      expect(catalog.text).not.toContain('O Arquivo das Mensagens');
-      expect((await user.get(`/arcade/campanhas/${CAMPAIGN}`)).status).toBe(404);
+      expect(catalog.text).toContain('O Arquivo das Mensagens');
+      expect((await user.get(`/arcade/campanhas/${CAMPAIGN}`)).status).toBe(200);
     } finally {
       await plain.close();
     }
   });
 
-  it('com ARCADE_DRAFTS, aparece no catálogo e a tela não traz gabarito nem conteúdo dos desafios', async () => {
+  it('aparece no catálogo e a tela não traz gabarito nem conteúdo dos desafios', async () => {
     const { agent: user } = await loggedUser('Ana Souza', 'ana@exemplo.com');
     expect((await user.get('/arcade')).text).toContain('O Arquivo das Mensagens');
     const sessionId = await startCampaign(user);

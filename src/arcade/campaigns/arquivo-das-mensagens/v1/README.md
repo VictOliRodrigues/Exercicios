@@ -1,4 +1,4 @@
-# O Arquivo das Mensagens — v1 (rascunho)
+# O Arquivo das Mensagens — v1
 
 Campanha de Português do Sabatina Arcade. A pessoa investiga o sumiço de Mestre Anselmo, arquivista
 de Valmira. Para abrir o arquivo reservado precisa recompor documentos, ler as mensagens trocadas
@@ -6,7 +6,7 @@ antes do sumiço e montar um dossiê que o Conselho aceite. A investigação só
 linguísticas certas: cada desafio encerrado revela uma pista no caderno, cada fase concluída abre um
 cadeado e o lacre final só acontece com domínio comprovado.
 
-Status `draft`: só aparece com `ARCADE_DRAFTS=true` e fora de produção.
+Status `published`: aparece para todos os usuários, inclusive em produção.
 
 ## Fontes
 
@@ -179,18 +179,16 @@ retorno ou pontos. Na entrega, cada item vira uma tentativa com o ID do item (`d
 - Com duas variantes por item, a 3ª rodada repete os documentos da 1ª (a vista há mais tempo).
 - A revisão traz um caso por tema errado, até o limite da fase. Se a pessoa errar a revisão, a fase
   continua: o dossiê é que mede o domínio.
-- XP de uma campanha em rascunho conta como XP normal (só a demo tem contador separado). Rascunhos
-  não são jogáveis em produção.
+- O XP da campanha conta como XP normal de estudo (só a demo tem contador separado).
 - Arrastar e soltar existe só na ficha `p1-recompor` (pastas). Ali e em todo o resto, as listas de
   seleção e os botões de alternar são o caminho completo por teclado e toque.
 
 ## Como testar
 
 ```powershell
-# .env de desenvolvimento: ARCADE_DRAFTS=true
 npm run dev
 # Entrar como usuário comum → Arcade → "O Arquivo das Mensagens" → Começar
 ```
 
 Testes: `tests/unit/arcade-arquivo-das-mensagens.test.ts` (conteúdo, mecânicas, jogada pelo motor)
-e `tests/integration/arcade-arquivo.test.ts` (API, rascunho, isolamento, lacre idempotente).
+e `tests/integration/arcade-arquivo.test.ts` (API, catálogo, isolamento, lacre idempotente).
