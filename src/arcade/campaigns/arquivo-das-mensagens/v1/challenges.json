@@ -1,0 +1,1967 @@
+[
+  {
+    "id": "p1-tipos",
+    "stage": "arquivo-desordenado",
+    "mechanic": "classification",
+    "skills": ["tt-h02"],
+    "rules": ["TT-02", "TT-03", "TT-04", "TT-05", "TT-06"],
+    "tag": "tipos",
+    "prompt": "Prática guiada — Cinco folhas estavam por cima da pilha. Classifique cada trecho pela sequência tipológica.",
+    "context": "Pergunte a cada trecho: ele relata (narrativo), caracteriza (descritivo), explica (expositivo), defende uma posição (argumentativo) ou orienta o que fazer (injuntivo)?",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "Na madrugada da tempestade, Anselmo apagou a lamparina, trancou a sala de leitura e desceu a escada.", "accepted": ["narrativo"] },
+        { "id": "b", "text": "A sala de leitura tem janelas estreitas, mesas de carvalho riscadas e um cheiro forte de cera.", "accepted": ["descritivo"] },
+        { "id": "c", "text": "O lacre é uma porção de cera que fecha a carta: se alguém a abrir no caminho, a cera se quebra e denuncia a violação.", "accepted": ["expositivo"] },
+        { "id": "d", "text": "Fechar o arquivo seria um erro, porque ele guarda os únicos registros das terras da cidade.", "accepted": ["argumentativo"] },
+        { "id": "e", "text": "Antes de folhear um códice, lave as mãos e calce as luvas de linho.", "accepted": ["injuntivo"] }
+      ]
+    },
+    "hints": {
+      "a": "TT-02: há acontecimentos encadeados no tempo? Repare em “apagou… trancou… desceu”.",
+      "b": "TT-03: o trecho conta fatos ou apresenta características (“estreitas”, “riscadas”, “cheiro forte”)?",
+      "c": "TT-04: o trecho defende uma posição ou explica o que é o lacre e como ele funciona?",
+      "d": "TT-05: há uma posição (“seria um erro”) sustentada por uma razão (“porque…”)?",
+      "e": "TT-06: o trecho relata o que alguém fez ou diz ao leitor o que fazer (“lave”, “calce”)?"
+    },
+    "feedback": {
+      "correct": "Perfeito: as cinco folhas estão no lugar certo.",
+      "partial": "Algumas folhas estão certas. Leia as pistas abaixo e tente de novo.",
+      "incorrect": "Ainda não. As pistas abaixo apontam a marca do texto e a regra de cada trecho errado.",
+      "explanation": "Narrativo (TT-02): “apagou a lamparina, trancou a sala de leitura e desceu a escada” — ações encadeadas no tempo, num relato.\nDescritivo (TT-03): “janelas estreitas, mesas riscadas, cheiro forte de cera” — características do ambiente.\nExpositivo (TT-04): define o lacre e explica como ele funciona, sem defender tese.\nArgumentativo (TT-05): tese (“fechar o arquivo seria um erro”) sustentada por uma razão (“porque guarda os únicos registros”).\nInjuntivo (TT-06): “lave as mãos e calce as luvas” orienta a ação de quem lê."
+    },
+    "clue": "As cinco folhas eram do caderno de Anselmo. Na última, ele anotou: “Quem confunde relato com ordem não achará o caminho.”"
+  },
+  {
+    "id": "p1-tipo-genero",
+    "stage": "arquivo-desordenado",
+    "mechanic": "classification",
+    "skills": ["tt-h01"],
+    "rules": ["TT-01", "TT-08", "TT-09"],
+    "tag": "genero",
+    "prompt": "Prática guiada — As etiquetas das estantes se soltaram. Cada etiqueta nomeia um tipo textual ou um gênero textual?",
+    "context": "TT-01: tipo é o modo de organizar o texto (narrar, descrever, expor, argumentar, orientar). Gênero é uma forma de comunicação que circula na sociedade, com finalidade e contexto próprios.",
+    "data": {
+      "categories": [
+        { "id": "tipo", "text": "Tipo textual" },
+        { "id": "genero", "text": "Gênero textual" }
+      ],
+      "items": [
+        { "id": "noticia", "text": "Notícia", "accepted": ["genero"] },
+        { "id": "narrativo", "text": "Narrativo", "accepted": ["tipo"] },
+        { "id": "receita", "text": "Receita culinária", "accepted": ["genero"] },
+        { "id": "injuntivo", "text": "Injuntivo", "accepted": ["tipo"] },
+        { "id": "edital", "text": "Edital", "accepted": ["genero"] },
+        { "id": "argumentativo", "text": "Argumentativo", "accepted": ["tipo"] },
+        { "id": "verbete", "text": "Verbete", "accepted": ["genero"] },
+        { "id": "descritivo", "text": "Descritivo", "accepted": ["tipo"] }
+      ]
+    },
+    "hints": {
+      "*": "TT-01: pergunte se a etiqueta nomeia algo que se publica, se afixa ou se entrega a alguém (gênero) ou um modo de organizar as frases (tipo)."
+    },
+    "feedback": {
+      "correct": "Etiquetas no lugar: tipos de um lado, gêneros do outro.",
+      "partial": "Quase. Algumas etiquetas trocaram de lado.",
+      "incorrect": "As etiquetas ficaram trocadas. Releia TT-01 na pista abaixo.",
+      "explanation": "Gêneros (TT-01, TT-08): notícia, receita culinária, edital e verbete são formas de comunicação com finalidade social própria.\nTipos (TT-01, TT-09): narrativo, injuntivo, argumentativo e descritivo são modos de organizar o texto.\nUm mesmo gênero pode combinar vários tipos: uma notícia pode narrar e expor."
+    },
+    "clue": "Com as etiquetas certas, aparece uma estante fora do inventário: “Mensagens trocadas”. Está vazia — alguém levou tudo."
+  },
+  {
+    "id": "p1-contrastes",
+    "stage": "arquivo-desordenado",
+    "mechanic": "classification",
+    "skills": ["tt-h03", "tt-h02"],
+    "rules": ["TT-02", "TT-03", "TT-04", "TT-05", "TT-06"],
+    "tag": "contrastes",
+    "prompt": "Prática autônoma — Estes pares parecem gêmeos, mas têm finalidades diferentes. Classifique cada trecho.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "O guarda da noite recebeu a chave e conferiu as três trancas.", "accepted": ["narrativo"] },
+        { "id": "b", "text": "Ao receber a chave, o guarda da noite deve conferir as três trancas.", "accepted": ["injuntivo"] },
+        { "id": "c", "text": "Do inventário: “O arquivo de Valmira guarda cerca de dois mil códices.”", "accepted": ["expositivo"] },
+        { "id": "d", "text": "Da carta de Brites ao Conselho: “O arquivo precisa de um segundo copista: guarda cerca de dois mil códices, e só uma pessoa cuida deles.”", "accepted": ["argumentativo"] },
+        { "id": "e", "text": "O ferreiro raspou a ferrugem, lubrificou a fechadura e girou a chave.", "accepted": ["narrativo"] },
+        { "id": "f", "text": "A fechadura é antiga, coberta de ferrugem, e apresenta três marcas de chave.", "accepted": ["descritivo"] }
+      ]
+    },
+    "hints": {
+      "a": "TT-02 × TT-06: o trecho conta o que o guarda fez ou diz o que ele deve fazer?",
+      "b": "TT-02 × TT-06: o trecho conta o que o guarda fez ou diz o que ele deve fazer?",
+      "c": "TT-04 × TT-05: o número está só informando ou sustentando uma posição? Procure uma tese.",
+      "d": "TT-04 × TT-05: o número está só informando ou sustentando uma posição? Procure uma tese.",
+      "e": "TT-02 × TT-03: há acontecimentos em sequência no tempo ou só características?",
+      "f": "TT-02 × TT-03: há acontecimentos em sequência no tempo ou só características?"
+    },
+    "feedback": {
+      "correct": "Os pares estão separados: mesma aparência, finalidades diferentes.",
+      "partial": "Alguns pares ainda estão trocados. Veja as pistas.",
+      "incorrect": "Os pares enganaram. Compare cada um com o seu gêmeo, usando as pistas.",
+      "explanation": "Narrativo (TT-02): “recebeu a chave e conferiu as trancas” relata o que o guarda fez.\nInjuntivo (TT-06): “deve conferir” indica a conduta esperada — injunção sem imperativo, como em T06.\nExpositivo (TT-04): no inventário, o número só informa, como em T09.\nArgumentativo (TT-05): o mesmo número sustenta a tese “precisa de um segundo copista”, como em T10.\nNarrativo (TT-02): as ações do ferreiro se encadeiam no tempo.\nDescritivo (TT-03): “apresenta três marcas” indica uma característica, não um acontecimento, como em T08."
+    },
+    "clue": "O livro de ocorrências confirma: o guarda conferiu as trancas, e nenhuma foi forçada. Quem saiu do arquivo tinha a chave."
+  },
+  {
+    "id": "p1-recompor",
+    "stage": "arquivo-desordenado",
+    "mechanic": "ficha",
+    "skills": ["tt-h01", "tt-h04", "tt-h06"],
+    "rules": ["TT-01", "TT-07", "TT-08"],
+    "tag": "genero",
+    "prompt": "Prática guiada — Três documentos foram rasgados e misturados. Indique de que documento é cada fragmento e qual sequência tipológica o fragmento apresenta.",
+    "context": "Os documentos:\n• Manual do lacre — ensina como lacrar as cartas do arquivo.\n• Folha do pregoeiro — notícia afixada na praça, com título e data.\n• “A biblioteca sem janelas” — conto copiado à mão por Anselmo.",
+    "data": {
+      "fields": [
+        {
+          "id": "documento",
+          "label": "Documento",
+          "options": [
+            { "id": "manual", "text": "Manual do lacre" },
+            { "id": "noticia", "text": "Folha do pregoeiro (notícia)" },
+            { "id": "conto", "text": "Conto “A biblioteca sem janelas”" }
+          ]
+        },
+        {
+          "id": "tipo",
+          "label": "Sequência do fragmento",
+          "options": [
+            { "id": "narrativo", "text": "Narrativo" },
+            { "id": "descritivo", "text": "Descritivo" },
+            { "id": "expositivo", "text": "Expositivo" },
+            { "id": "argumentativo", "text": "Argumentativo" },
+            { "id": "injuntivo", "text": "Injuntivo" }
+          ]
+        }
+      ],
+      "rows": [
+        { "id": "m1", "text": "O lacre de Valmira é uma mistura de cera de abelha e resina que endurece ao esfriar.", "cells": { "documento": ["manual"], "tipo": ["expositivo"] } },
+        { "id": "m2", "text": "Aqueça a barra de lacre na chama, pingue três gotas sobre a dobra e pressione o sinete.", "cells": { "documento": ["manual"], "tipo": ["injuntivo"] } },
+        { "id": "n1", "text": "Ontem, na sessão da Câmara, o tesoureiro Gaspar Vilela apresentou a proposta de fechar o arquivo.", "cells": { "documento": ["noticia"], "tipo": ["narrativo"] } },
+        { "id": "n2", "text": "De acordo com a Câmara, o arquivo guarda os registros de terras de 312 famílias.", "cells": { "documento": ["noticia"], "tipo": ["expositivo"] } },
+        { "id": "c1", "text": "Ao soar a meia-noite, o velho copista acendeu uma vela e entrou na biblioteca sem janelas.", "cells": { "documento": ["conto"], "tipo": ["narrativo"] } },
+        { "id": "c2", "text": "A biblioteca era redonda, sem janelas, e suas estantes subiam até se perderem no escuro.", "cells": { "documento": ["conto"], "tipo": ["descritivo"] } }
+      ],
+      "board": "documento"
+    },
+    "hints": {
+      "m1": "TT-04 e TT-08: um trecho que explica de que é feito o lacre combina com qual documento? E ele explica ou orienta?",
+      "m2": "TT-06 e TT-08: “Aqueça… pingue… pressione” — qual documento ensina procedimentos?",
+      "n1": "TT-02 e TT-08: um acontecimento de interesse público, relatado — onde ele seria afixado?",
+      "n2": "TT-04: o trecho informa um dado atribuído à Câmara. Há alguma tese sendo defendida?",
+      "c1": "TT-02 e TT-08: personagem, meia-noite, uma ação depois da outra — é narrativa ficcional?",
+      "c2": "TT-03: o trecho caracteriza o espaço ou relata acontecimentos?"
+    },
+    "feedback": {
+      "correct": "Os três documentos estão inteiros de novo.",
+      "partial": "Parte dos fragmentos voltou ao lugar. Confira as pistas dos que faltam.",
+      "incorrect": "Os fragmentos continuam embaralhados. Leia as pistas e tente de novo.",
+      "explanation": "Manual do lacre (TT-08: manual ensina procedimentos): o fragmento sobre a composição do lacre é expositivo (TT-04), e “Aqueça… pingue… pressione” é injuntivo (TT-06) — um gênero, dois tipos, como em T11.\nFolha do pregoeiro (TT-08: notícia comunica acontecimento de interesse público): relata a sessão da Câmara (narrativo, TT-02) e informa um dado (expositivo, TT-04), como prevê T14.\nConto (TT-08: narrativa ficcional): a cena da meia-noite é narrativa (TT-02) e a biblioteca redonda é descrita (TT-03), como em T12.\nTT-01: nenhum gênero corresponde a um tipo só."
+    },
+    "clue": "Recomposto, o Manual do lacre termina com uma nota de Anselmo: “O arquivo reservado só se abre diante de um dossiê lacrado pelo Conselho.”"
+  },
+  {
+    "id": "p1-predominancia",
+    "stage": "arquivo-desordenado",
+    "mechanic": "multiple-choice",
+    "skills": ["tt-h04"],
+    "rules": ["TT-07", "TT-02", "TT-03"],
+    "tag": "predominancia",
+    "prompt": "Prática autônoma — Leia o relatório inteiro. Qual alternativa descreve a sequência predominante e a secundária?",
+    "context": "Relatório da guarda noturna — noite da tempestade\nÀs onze horas, a sentinela ouviu passos no pátio. Desceu a escada, encontrou a porta lateral do arquivo entreaberta e chamou o capitão. Juntos, percorreram as salas e acharam documentos espalhados pelo chão. Ao amanhecer, o capitão mandou avisar a Câmara.\nO pátio, largo e calçado de pedras soltas, tinha uma única lanterna acesa.",
+    "data": {
+      "options": [
+        { "id": "narrativa", "text": "Narrativa predominante, com um trecho descritivo secundário." },
+        { "id": "descritiva", "text": "Descritiva predominante, com um trecho narrativo secundário." },
+        { "id": "injuntiva", "text": "Injuntiva predominante, porque o relatório orienta a guarda." },
+        { "id": "expositiva", "text": "Expositiva predominante, porque o relatório explica o que é o pátio." },
+        { "id": "argumentativa", "text": "Argumentativa predominante, porque o relatório defende uma tese." }
+      ],
+      "correct": "narrativa"
+    },
+    "hints": {
+      "descritiva": "TT-07 e TT-03: a descrição do pátio ocupa uma frase. O que realiza a finalidade do relatório: registrar o que aconteceu?",
+      "injuntiva": "TT-06: alguma frase diz ao leitor o que ele deve fazer?",
+      "expositiva": "TT-04: o texto explica um conceito ou relata o que aconteceu naquela noite?",
+      "argumentativa": "TT-05: há uma posição defendida com razões?"
+    },
+    "feedback": {
+      "correct": "Isso: o relatório narra, e a descrição do pátio é secundária.",
+      "incorrect": "Não é essa. Pense na finalidade do relatório inteiro, não numa frase.",
+      "explanation": "Predominância (TT-07): a finalidade do relatório é registrar os acontecimentos da noite, e quase todo o texto relata ações em sequência — “ouviu… desceu… encontrou… chamou… percorreram… acharam… mandou avisar” (TT-02). A última frase caracteriza o pátio (“largo, calçado de pedras soltas, uma única lanterna acesa”): é descrição (TT-03) inserida na narrativa, o que não torna o texto inteiro descritivo."
+    },
+    "clue": "A porta lateral foi aberta por dentro, sem arrombamento. Anselmo saiu por conta própria — ou nem chegou a sair."
+  },
+  {
+    "id": "p1-generos",
+    "stage": "arquivo-desordenado",
+    "mechanic": "matching",
+    "skills": ["tt-h06", "tt-h01"],
+    "rules": ["TT-08", "TT-01"],
+    "tag": "genero",
+    "prompt": "Prática autônoma — Devolva cada papel à gaveta certa: associe cada situação ao gênero textual.",
+    "context": "TT-08: gêneros são reconhecidos pela finalidade social, pelo contexto e pelos interlocutores. Leia a situação inteira.",
+    "data": {
+      "left": [
+        { "id": "s1", "text": "Folha afixada pela Câmara com as regras, os prazos e as condições da seleção de novos copistas." },
+        { "id": "s2", "text": "Pedido formal de Irmã Brites ao Conselho para consultar um livro do arquivo reservado." },
+        { "id": "s3", "text": "Entrada do dicionário do arquivo que explica o que significa o termo “códice”." },
+        { "id": "s4", "text": "Cartaz da cereria do mercado convidando os moradores a comprar velas de cera de abelha." },
+        { "id": "s5", "text": "Registro, feito pela guarda para o capitão, das rondas e ocorrências da noite." }
+      ],
+      "right": [
+        { "id": "edital", "text": "Edital" },
+        { "id": "requerimento", "text": "Requerimento" },
+        { "id": "verbete", "text": "Verbete" },
+        { "id": "anuncio", "text": "Anúncio" },
+        { "id": "relatorio", "text": "Relatório" },
+        { "id": "noticia", "text": "Notícia" },
+        { "id": "conto", "text": "Conto" }
+      ],
+      "accepted": {
+        "s1": ["edital"],
+        "s2": ["requerimento"],
+        "s3": ["verbete"],
+        "s4": ["anuncio"],
+        "s5": ["relatorio"]
+      }
+    },
+    "hints": {
+      "s1": "TT-08: qual gênero divulga as regras e as condições de um procedimento?",
+      "s2": "TT-08: qual gênero formaliza um pedido a uma autoridade? Compare com T13.",
+      "s3": "TT-08: qual gênero apresenta informação sobre um termo?",
+      "s4": "TT-08: qual gênero promove um produto, serviço ou ideia?",
+      "s5": "TT-08: qual gênero registra fatos e atividades?"
+    },
+    "feedback": {
+      "correct": "Cada papel voltou à gaveta certa.",
+      "partial": "Algumas gavetas ainda estão trocadas.",
+      "incorrect": "As gavetas ficaram trocadas. Use a finalidade de cada situação, nas pistas.",
+      "explanation": "Edital: divulga regras e condições de um procedimento — a seleção de copistas.\nRequerimento: formaliza um pedido a uma autoridade, como em T13.\nVerbete: apresenta informação sobre um termo (“códice”).\nAnúncio: promove produto ou serviço — as velas.\nRelatório: registra fatos e atividades — as rondas da noite.\nSão tendências do TT-08, decididas aqui pelo contexto de cada situação."
+    },
+    "clue": "Na gaveta dos requerimentos há um pedido de Anselmo, recusado pelo tesoureiro Gaspar: ele queria levar o livro de terras para o arquivo reservado."
+  },
+  {
+    "id": "r1-tipos",
+    "stage": "arquivo-desordenado",
+    "mechanic": "classification",
+    "skills": ["tt-h02"],
+    "rules": ["TT-02", "TT-03", "TT-04", "TT-05", "TT-06"],
+    "tag": "tipos",
+    "prompt": "Revisão — Casos novos, para fixar os cinco tipos. Classifique cada trecho.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "Ontem, Brites dobrou as cartas, lacrou-as e entregou-as ao mensageiro.", "accepted": ["narrativo"] },
+        { "id": "b", "text": "O sinete de Anselmo é de bronze, pequeno, com uma coruja gravada no centro.", "accepted": ["descritivo"] },
+        { "id": "c", "text": "Um inventário é a lista de todos os objetos guardados num lugar, com a quantidade de cada um.", "accepted": ["expositivo"] },
+        { "id": "d", "text": "A Câmara deveria contratar mais copistas, pois há cartas sem resposta há meses.", "accepted": ["argumentativo"] },
+        { "id": "e", "text": "Para pedir um empréstimo, preencha a ficha e entregue-a ao copista de plantão.", "accepted": ["injuntivo"] }
+      ]
+    },
+    "hints": {
+      "a": "TT-02: ações encadeadas no tempo (“dobrou… lacrou… entregou”).",
+      "b": "TT-03: características de um objeto.",
+      "c": "TT-04: uma definição que explica o que é algo.",
+      "d": "TT-05: uma posição (“deveria contratar”) com uma razão (“pois…”).",
+      "e": "TT-06: orienta o que o leitor deve fazer."
+    },
+    "feedback": {
+      "correct": "Revisão feita: os cinco tipos estão firmes.",
+      "partial": "Parte certa. Use as pistas para o resto.",
+      "incorrect": "Ainda não. Volte às cinco perguntas da primeira lição (TT-02 a TT-06).",
+      "explanation": "Narrativo (TT-02): “dobrou… lacrou… entregou” — relato de ações no tempo.\nDescritivo (TT-03): o sinete é caracterizado (material, tamanho, desenho).\nExpositivo (TT-04): define o que é um inventário.\nArgumentativo (TT-05): tese “deveria contratar mais copistas” e razão “há cartas sem resposta há meses”.\nInjuntivo (TT-06): “preencha… entregue” orienta a ação."
+    }
+  },
+  {
+    "id": "r1-contrastes",
+    "stage": "arquivo-desordenado",
+    "mechanic": "classification",
+    "skills": ["tt-h03"],
+    "rules": ["TT-02", "TT-04", "TT-05", "TT-06"],
+    "tag": "contrastes",
+    "prompt": "Revisão — Dois pares novos. Classifique cada trecho.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "Do inventário: “Quarenta pessoas consultam o arquivo, em média, por semana.”", "accepted": ["expositivo"] },
+        { "id": "b", "text": "Da carta de um morador: “O arquivo deveria abrir também à tarde: quarenta pessoas o procuram por semana, e muitas só podem vir depois do trabalho.”", "accepted": ["argumentativo"] },
+        { "id": "c", "text": "O mensageiro entregou o bilhete e voltou correndo para a torre.", "accepted": ["narrativo"] },
+        { "id": "d", "text": "Entregue o bilhete e volte correndo para a torre.", "accepted": ["injuntivo"] }
+      ]
+    },
+    "hints": {
+      "a": "TT-04 × TT-05: há tese sustentada pelo número?",
+      "b": "TT-04 × TT-05: há tese sustentada pelo número?",
+      "c": "TT-02 × TT-06: relato do que aconteceu ou instrução do que fazer?",
+      "d": "TT-02 × TT-06: relato do que aconteceu ou instrução do que fazer?"
+    },
+    "feedback": {
+      "correct": "Pares separados sem erro.",
+      "partial": "Um dos pares ainda confunde. Veja as pistas.",
+      "incorrect": "Os pares se inverteram. Compare cada um com o seu gêmeo.",
+      "explanation": "Expositivo (TT-04): no inventário, o número só informa.\nArgumentativo (TT-05): o mesmo número sustenta a tese “deveria abrir também à tarde”.\nNarrativo (TT-02): “entregou… voltou” relata o que o mensageiro fez.\nInjuntivo (TT-06): “Entregue… volte” orienta o que fazer."
+    }
+  },
+  {
+    "id": "r1-genero",
+    "stage": "arquivo-desordenado",
+    "mechanic": "matching",
+    "skills": ["tt-h06", "tt-h01"],
+    "rules": ["TT-08", "TT-01"],
+    "tag": "genero",
+    "prompt": "Revisão — Situações novas. Associe cada uma ao gênero textual.",
+    "data": {
+      "left": [
+        { "id": "a", "text": "Texto afixado na Câmara em que a parteira defende, com razões, que a cidade construa um poço novo." },
+        { "id": "b", "text": "Folha com o modo de preparo do caldo de castanhas da taverna." },
+        { "id": "c", "text": "Folheto que ensina, passo a passo, a consertar a encadernação de um códice." },
+        { "id": "d", "text": "História inventada sobre um dragão que guardava uma biblioteca." }
+      ],
+      "right": [
+        { "id": "artigo", "text": "Artigo de opinião" },
+        { "id": "receita", "text": "Receita culinária" },
+        { "id": "manual", "text": "Manual" },
+        { "id": "conto", "text": "Conto" },
+        { "id": "edital", "text": "Edital" },
+        { "id": "noticia", "text": "Notícia" }
+      ],
+      "accepted": { "a": ["artigo"], "b": ["receita"], "c": ["manual"], "d": ["conto"] }
+    },
+    "hints": {
+      "a": "TT-08: qual gênero sustenta um posicionamento?",
+      "b": "TT-08: qual gênero orienta o preparo de um alimento?",
+      "c": "TT-08: qual gênero ensina procedimentos?",
+      "d": "TT-08: qual gênero constrói uma narrativa ficcional?"
+    },
+    "feedback": {
+      "correct": "Revisão feita: cada gênero na sua gaveta.",
+      "partial": "Parte certa. Use a finalidade de cada situação.",
+      "incorrect": "Ainda não. Releia a lista de finalidades do TT-08 no códice.",
+      "explanation": "Artigo de opinião: sustenta um posicionamento (o poço novo), com razões.\nReceita culinária: orienta o preparo (o caldo).\nManual: ensina procedimentos (consertar a encadernação).\nConto: constrói narrativa ficcional (o dragão).\nTodas são tendências do TT-08 aplicadas ao contexto dado."
+    }
+  },
+  {
+    "id": "r1-predominancia",
+    "stage": "arquivo-desordenado",
+    "mechanic": "multiple-choice",
+    "skills": ["tt-h04"],
+    "rules": ["TT-07", "TT-04", "TT-06"],
+    "tag": "predominancia",
+    "prompt": "Revisão — Um documento novo. Qual alternativa descreve a sequência predominante e a secundária?",
+    "context": "Folha do copista — cuidados com os códices\nO pergaminho é pele de animal preparada para a escrita; por isso absorve a umidade e se deforma com facilidade.\nGuarde os códices longe das janelas. Vire as páginas pela borda superior, sem molhar os dedos. Nunca apoie a pena sobre a folha aberta. Ao terminar, feche o códice e amarre as correias.",
+    "data": {
+      "options": [
+        { "id": "injuntiva", "text": "Injuntiva predominante, com uma abertura expositiva secundária." },
+        { "id": "expositiva", "text": "Expositiva predominante, com instruções secundárias." },
+        { "id": "argumentativa", "text": "Argumentativa predominante, porque “por isso” introduz uma tese." },
+        { "id": "narrativa", "text": "Narrativa predominante, porque as ações aparecem em ordem." },
+        { "id": "descritiva", "text": "Descritiva predominante, porque o texto caracteriza o pergaminho." }
+      ],
+      "correct": "injuntiva"
+    },
+    "hints": {
+      "expositiva": "TT-07: a explicação ocupa a primeira frase. E o resto do texto, para que serve?",
+      "argumentativa": "TT-04: causa e efeito também aparecem em explicações. Há uma posição defendida?",
+      "narrativa": "TT-02: as ações foram feitas por alguém, num relato, ou são indicadas ao leitor?",
+      "descritiva": "TT-07: a frase sobre o pergaminho é só a abertura. Qual é a finalidade da folha?"
+    },
+    "feedback": {
+      "correct": "Isso: a folha orienta, e a explicação inicial é secundária.",
+      "incorrect": "Não é essa. Pergunte qual é a finalidade da folha inteira.",
+      "explanation": "TT-07: a finalidade da folha é orientar o cuidado com os códices, e a maior parte do texto são instruções — “Guarde… Vire… Nunca apoie… feche… amarre” (TT-06). A primeira frase explica o que é o pergaminho e por que ele se deforma (TT-04): é uma abertura expositiva, como em T11. O “por isso” marca causa e efeito dentro da explicação, não uma tese (TT-05). A ordem das ações é de procedimento, não de relato (TT-02)."
+    }
+  },
+  {
+    "id": "p2-elementos",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "matching",
+    "skills": ["fl-h01", "fl-h04"],
+    "rules": ["FL-01"],
+    "tag": "elementos",
+    "prompt": "Prática guiada — Uma mensagem interceptada. Associe cada elemento da comunicação à parte da situação que o representa.",
+    "context": "Da torre norte, a sentinela Duarte escreve em português um bilhete, prende-o à pata de um pombo-correio e o envia ao capitão da guarda: “Vi luz no arquivo reservado depois da meia-noite.”",
+    "data": {
+      "left": [
+        { "id": "emissor", "text": "Emissor" },
+        { "id": "receptor", "text": "Receptor (destinatário)" },
+        { "id": "codigo", "text": "Código" },
+        { "id": "canal", "text": "Canal (contato)" },
+        { "id": "mensagem", "text": "Mensagem" },
+        { "id": "referente", "text": "Referente (contexto)" }
+      ],
+      "right": [
+        { "id": "duarte", "text": "A sentinela Duarte" },
+        { "id": "capitao", "text": "O capitão da guarda" },
+        { "id": "portugues", "text": "A língua portuguesa" },
+        { "id": "bilhete", "text": "O bilhete escrito, levado pelo pombo-correio" },
+        { "id": "enunciado", "text": "O enunciado “Vi luz no arquivo reservado depois da meia-noite.”" },
+        { "id": "luz", "text": "A luz vista no arquivo reservado depois da meia-noite (o assunto)" },
+        { "id": "torre", "text": "A torre norte" }
+      ],
+      "accepted": {
+        "emissor": ["duarte"],
+        "receptor": ["capitao"],
+        "codigo": ["portugues"],
+        "canal": ["bilhete"],
+        "mensagem": ["enunciado"],
+        "referente": ["luz"]
+      }
+    },
+    "hints": {
+      "emissor": "FL-01: quem produziu a mensagem?",
+      "receptor": "FL-01: a quem a mensagem se dirige?",
+      "codigo": "FL-01: código é o sistema de signos usado — a língua —, não o meio que leva a mensagem.",
+      "canal": "FL-01: canal é o meio de contato que leva a mensagem de Duarte até o capitão.",
+      "mensagem": "FL-01: a mensagem é o enunciado concreto, com suas palavras.",
+      "referente": "FL-01: o referente é o assunto de que a mensagem trata, não as palavras dela."
+    },
+    "feedback": {
+      "correct": "Os seis elementos estão identificados.",
+      "partial": "Parte dos elementos está certa. Veja as pistas dos que faltam.",
+      "incorrect": "Os elementos se embaralharam. Use as pistas de FL-01.",
+      "explanation": "Emissor: Duarte, quem escreve.\nReceptor: o capitão, a quem o bilhete se dirige.\nCódigo: a língua portuguesa, o sistema de signos usado.\nCanal: o bilhete escrito levado pelo pombo — o meio de contato.\nMensagem: o enunciado “Vi luz no arquivo reservado depois da meia-noite.”\nReferente: a luz vista no arquivo, o assunto do enunciado.\nA torre norte é só o lugar de onde Duarte escreve: não é elemento da comunicação (FL-01). Compare com F16 e F17."
+    },
+    "clue": "Havia luz no arquivo reservado depois da meia-noite — e só Anselmo tem a chave de lá."
+  },
+  {
+    "id": "p2-elementos-conversa",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "matching",
+    "skills": ["fl-h01", "fl-h04"],
+    "rules": ["FL-01"],
+    "tag": "elementos",
+    "prompt": "Prática autônoma — Agora, uma conversa cara a cara. Associe cada elemento. Uma das opções não é elemento da comunicação.",
+    "context": "Na escadaria da Câmara, Irmã Brites fala em português, cara a cara, com o tesoureiro Gaspar: “O livro de terras sumiu da estante três.”",
+    "data": {
+      "left": [
+        { "id": "emissor", "text": "Emissor" },
+        { "id": "receptor", "text": "Receptor (destinatário)" },
+        { "id": "codigo", "text": "Código" },
+        { "id": "canal", "text": "Canal (contato)" },
+        { "id": "mensagem", "text": "Mensagem" },
+        { "id": "referente", "text": "Referente (contexto)" }
+      ],
+      "right": [
+        { "id": "brites", "text": "Irmã Brites" },
+        { "id": "gaspar", "text": "O tesoureiro Gaspar" },
+        { "id": "portugues", "text": "A língua portuguesa" },
+        { "id": "voz", "text": "A voz de Brites, na conversa presencial" },
+        { "id": "enunciado", "text": "O enunciado “O livro de terras sumiu da estante três.”" },
+        { "id": "sumico", "text": "O sumiço do livro de terras da estante três" },
+        { "id": "escadaria", "text": "A escadaria da Câmara" }
+      ],
+      "accepted": {
+        "emissor": ["brites"],
+        "receptor": ["gaspar"],
+        "codigo": ["portugues"],
+        "canal": ["voz"],
+        "mensagem": ["enunciado"],
+        "referente": ["sumico"]
+      }
+    },
+    "hints": {
+      "emissor": "FL-01: quem fala?",
+      "receptor": "FL-01: com quem Brites fala?",
+      "codigo": "FL-01: código é a língua usada, não a voz que a transporta.",
+      "canal": "FL-01: numa conversa cara a cara, qual é o meio de contato?",
+      "mensagem": "FL-01: a mensagem são as palavras ditas.",
+      "referente": "FL-01: o referente é o fato de que as palavras tratam."
+    },
+    "feedback": {
+      "correct": "Conversa decifrada: os seis elementos no lugar.",
+      "partial": "Quase. Confira código × canal e mensagem × referente.",
+      "incorrect": "Ainda não. As confusões mais comuns são código × canal e mensagem × referente.",
+      "explanation": "Emissor: Brites. Receptor: Gaspar. Código: a língua portuguesa. Canal: a voz, na conversa presencial — o meio de contato (FL-01, em sentido didático). Mensagem: o enunciado dito. Referente: o sumiço do livro de terras, assunto do enunciado.\nA escadaria é o lugar da conversa, não um elemento.\nNão confunda o código (a língua) com o canal (a voz), nem a mensagem (as palavras) com o referente (o fato de que elas falam)."
+    },
+    "clue": "Gaspar não pareceu surpreso com o sumiço do livro de terras. Brites anotou na margem: “Ele já sabia.”"
+  },
+  {
+    "id": "p2-funcao-elemento",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "matching",
+    "skills": ["fl-h02"],
+    "rules": ["FL-02", "FL-03", "FL-04", "FL-05", "FL-06", "FL-07"],
+    "tag": "funcoes",
+    "prompt": "Prática guiada — Cada função da linguagem põe o foco num elemento da comunicação. Associe cada função ao seu elemento.",
+    "data": {
+      "left": [
+        { "id": "referencial", "text": "Referencial (informativa)" },
+        { "id": "emotiva", "text": "Emotiva (expressiva)" },
+        { "id": "conativa", "text": "Conativa (apelativa)" },
+        { "id": "fatica", "text": "Fática" },
+        { "id": "metalinguistica", "text": "Metalinguística" },
+        { "id": "poetica", "text": "Poética" }
+      ],
+      "right": [
+        { "id": "referente", "text": "Referente ou contexto (o assunto)" },
+        { "id": "emissor", "text": "Emissor" },
+        { "id": "destinatario", "text": "Receptor ou destinatário" },
+        { "id": "canal", "text": "Canal ou contato" },
+        { "id": "codigo", "text": "Código" },
+        { "id": "mensagem", "text": "A própria mensagem e sua construção" }
+      ],
+      "accepted": {
+        "referencial": ["referente"],
+        "emotiva": ["emissor"],
+        "conativa": ["destinatario"],
+        "fatica": ["canal"],
+        "metalinguistica": ["codigo"],
+        "poetica": ["mensagem"]
+      }
+    },
+    "hints": {
+      "referencial": "FL-02: a função referencial informa sobre o quê?",
+      "emotiva": "FL-03: sentimentos e avaliações de quem?",
+      "conativa": "FL-04: busca influenciar quem?",
+      "fatica": "FL-05: abre, testa e mantém o quê?",
+      "metalinguistica": "FL-06: a linguagem falando de quê?",
+      "poetica": "FL-07: sons, ritmo e repetições de quê?"
+    },
+    "feedback": {
+      "correct": "Mapa completo: cada função com o seu foco.",
+      "partial": "Parte do mapa está certa. Confira as pistas.",
+      "incorrect": "O mapa ficou trocado. Volte à lição das seis funções no códice.",
+      "explanation": "Referencial → referente (FL-02).\nEmotiva → emissor (FL-03).\nConativa → destinatário (FL-04).\nFática → canal ou contato (FL-05).\nMetalinguística → código (FL-06).\nPoética → a própria mensagem (FL-07)."
+    }
+  },
+  {
+    "id": "p2-funcoes",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "classification",
+    "skills": ["fl-h03", "fl-h02"],
+    "rules": ["FL-02", "FL-03", "FL-04", "FL-05", "FL-06", "FL-07"],
+    "tag": "funcoes",
+    "prompt": "Prática guiada — Mensagens da caixa interceptada. Classifique cada uma pela função predominante.",
+    "context": "Pergunte: o foco está no assunto, em quem fala, em quem recebe, no contato, na própria língua ou na construção da mensagem?",
+    "data": {
+      "categories": [
+        { "id": "referencial", "text": "Referencial" },
+        { "id": "emotiva", "text": "Emotiva" },
+        { "id": "conativa", "text": "Conativa" },
+        { "id": "fatica", "text": "Fática" },
+        { "id": "metalinguistica", "text": "Metalinguística" },
+        { "id": "poetica", "text": "Poética" }
+      ],
+      "items": [
+        { "id": "a", "text": "Bilhete do arquivo à Câmara: “Foram emprestados 14 códices nesta semana.”", "accepted": ["referencial"] },
+        { "id": "b", "text": "Diário de Anselmo: “Que angústia! Temo pelo destino destes livros.”", "accepted": ["emotiva"] },
+        { "id": "c", "text": "Ordem do capitão aos guardas: “Vigiem a porta principal do arquivo a noite toda.”", "accepted": ["conativa"] },
+        { "id": "d", "text": "Sentinela, antes de qualquer aviso, para a torre vizinha: “Torre sul, está me ouvindo? Teste, teste.”", "accepted": ["fatica"] },
+        { "id": "e", "text": "Glossário do arquivo: “Códice: substantivo masculino; a palavra designa um livro manuscrito antigo.”", "accepted": ["metalinguistica"] },
+        { "id": "f", "text": "Verso gravado na porta do arquivo, criado para brincar com os sons: “Pena, papel, pó e paciência.”", "accepted": ["poetica"] }
+      ]
+    },
+    "hints": {
+      "a": "FL-02: um dado objetivo sobre o assunto.",
+      "b": "FL-03: “Que angústia!” — de quem é o sentimento?",
+      "c": "FL-04: o imperativo “Vigiem” quer levar alguém a agir.",
+      "d": "FL-05: a sentinela pergunta sobre o conteúdo ou testa se o contato funciona?",
+      "e": "FL-06: o glossário fala de um objeto ou da palavra “códice”?",
+      "f": "FL-07: o verso foi feito para brincar com sons repetidos."
+    },
+    "feedback": {
+      "correct": "Seis mensagens, seis intenções reconhecidas.",
+      "partial": "Algumas funções estão certas. Use as pistas para as outras.",
+      "incorrect": "Ainda não. Para cada mensagem, pergunte em que elemento está o foco.",
+      "explanation": "Referencial (FL-02): o bilhete informa um dado (14 códices).\nEmotiva (FL-03): “Que angústia! Temo…” — sentimento do emissor.\nConativa (FL-04): “Vigiem…” — ordem ao destinatário.\nFática (FL-05): “está me ouvindo? Teste, teste” verifica o contato, como em F04.\nMetalinguística (FL-06): o glossário explica a palavra “códice”, como em F09.\nPoética (FL-07): a repetição do som “p” constrói a mensagem, como em F06."
+    },
+    "clue": "O diário de Anselmo mostra medo, não culpa. E a ordem do capitão mandou vigiar a porta principal — não a lateral, por onde alguém saiu."
+  },
+  {
+    "id": "p2-contraste",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "classification",
+    "skills": ["fl-h05", "fl-h03"],
+    "rules": ["FL-02", "FL-03", "FL-04", "FL-05", "FL-06", "FL-08"],
+    "tag": "coexistencia",
+    "prompt": "Prática autônoma — Mesma forma, objetivos diferentes. Classifique a função predominante de cada mensagem, considerando a situação.",
+    "data": {
+      "categories": [
+        { "id": "referencial", "text": "Referencial" },
+        { "id": "emotiva", "text": "Emotiva" },
+        { "id": "conativa", "text": "Conativa" },
+        { "id": "fatica", "text": "Fática" },
+        { "id": "metalinguistica", "text": "Metalinguística" },
+        { "id": "poetica", "text": "Poética" }
+      ],
+      "items": [
+        { "id": "a", "text": "A sentinela, no meio do vento, só para conferir se a voz chega à torre vizinha: “Torre norte, está me ouvindo?”", "accepted": ["fatica"] },
+        { "id": "b", "text": "O pregoeiro, em campanha para que os moradores defendam o arquivo: “Vocês vão deixar que fechem o arquivo da cidade?”", "accepted": ["conativa"] },
+        { "id": "c", "text": "Relatório de Brites: “Eu conferi os 40 códices da estante três; faltam dois.”", "accepted": ["referencial"] },
+        { "id": "d", "text": "Diário de Anselmo: “Eu me sinto traído: quarenta anos cuidando destes códices!”", "accepted": ["emotiva"] },
+        { "id": "e", "text": "Glossário do arquivo: “A palavra ‘lacre’ é um substantivo masculino.”", "accepted": ["metalinguistica"] },
+        { "id": "f", "text": "Inventário: “O lacre da caixa sete está rompido.”", "accepted": ["referencial"] }
+      ]
+    },
+    "hints": {
+      "a": "FL-05 × FL-04: a pergunta testa o contato ou tenta conquistar a adesão de alguém?",
+      "b": "FL-05 × FL-04: a pergunta testa o contato ou tenta conquistar a adesão de alguém?",
+      "c": "FL-02 × FL-03: a primeira pessoa expressa sentimento ou informa uma atividade?",
+      "d": "FL-02 × FL-03: a primeira pessoa expressa sentimento ou informa uma atividade?",
+      "e": "FL-06 × FL-02: a frase fala da palavra “lacre” ou do objeto lacre?",
+      "f": "FL-06 × FL-02: a frase fala da palavra “lacre” ou do objeto lacre?"
+    },
+    "feedback": {
+      "correct": "Você leu a intenção, não só a forma.",
+      "partial": "Alguns pares ainda confundem. A forma não decide: a situação, sim.",
+      "incorrect": "A forma enganou. Releia as pistas: o que muda em cada par é o objetivo.",
+      "explanation": "Fática (FL-05): a sentinela só testa se a voz chega.\nConativa (FL-04): a pergunta retórica do pregoeiro busca a adesão dos moradores — a interrogação não decide a função (FL-08, F18).\nReferencial (FL-02): “Eu conferi os 40 códices” informa uma atividade, apesar da primeira pessoa, como em F07.\nEmotiva (FL-03): “me sinto traído” expressa o sentimento de Anselmo.\nMetalinguística (FL-06): o glossário fala da palavra “lacre”.\nReferencial (FL-02): o inventário fala do objeto — falar de um objeto com palavras não é metalinguagem."
+    },
+    "clue": "O lacre da caixa sete foi rompido. Era nela que Anselmo guardava as cartas recebidas do tesoureiro."
+  },
+  {
+    "id": "p2-evidencias",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "marcar-evidencias",
+    "skills": ["fl-h05", "fl-h03"],
+    "rules": ["FL-04", "FL-08", "FL-02", "FL-03"],
+    "tag": "coexistencia",
+    "prompt": "Prática autônoma — A carta de Gaspar a Anselmo mistura funções, mas a predominante é a conativa: ela quer levar Anselmo a agir. Marque os dois trechos que mais evidenciam esse foco no destinatário.",
+    "context": "Carta encontrada na caixa sete, de lacre rompido.",
+    "data": {
+      "segments": [
+        { "id": "s1", "text": "Caro Anselmo," },
+        { "id": "s2", "text": "a Câmara votará o fechamento do arquivo na sexta-feira." },
+        { "id": "s3", "text": "Confesso que admiro sua dedicação aos velhos livros." },
+        { "id": "s4", "text": "Entregue-me as chaves do arquivo reservado até quinta-feira." },
+        { "id": "s5", "text": "Se for sensato, o senhor não criará obstáculos à decisão da Câmara." },
+        { "id": "s6", "text": "Gaspar Vilela, tesoureiro." }
+      ],
+      "targets": ["s4", "s5"],
+      "acceptable": ["s1"],
+      "maxSelect": 3
+    },
+    "hints": {
+      "s2": "FL-02: este trecho informa um fato sobre o assunto (a votação). É uma função secundária.",
+      "s3": "FL-03: aqui o foco está na avaliação de quem escreve, não na ação de Anselmo.",
+      "s6": "A assinatura identifica o emissor; não tenta influenciar ninguém.",
+      "faltou": "FL-04: procure o trecho com verbo no imperativo e o trecho que tenta moldar a conduta de Anselmo."
+    },
+    "feedback": {
+      "correct": "Evidências certeiras: a carta é uma pressão sobre Anselmo.",
+      "partial": "Uma evidência está certa, mas falta a outra (ou sobrou um trecho que não sustenta).",
+      "incorrect": "Esses trechos não mostram o foco no destinatário. Veja as pistas.",
+      "explanation": "Função conativa predominante (FL-04, FL-08): “Entregue-me as chaves do arquivo reservado até quinta-feira” dá uma ordem no imperativo, e “Se for sensato, o senhor não criará obstáculos” pressiona Anselmo a mudar de conduta.\nOutras funções aparecem como secundárias: “a Câmara votará o fechamento do arquivo na sexta-feira” informa (referencial, FL-02) e “Confesso que admiro sua dedicação” expressa avaliação de quem escreve (emotiva, FL-03).\nO vocativo “Caro Anselmo” é indício conativo (FL-04), mas fraco sozinho: marcá-lo não tira ponto."
+    },
+    "clue": "Gaspar exigiu as chaves do arquivo reservado antes da votação. O que haveria lá dentro que ele tanto queria?"
+  },
+  {
+    "id": "p2-nomear",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "fill-blank",
+    "skills": ["fl-h02", "fl-h03"],
+    "rules": ["FL-02", "FL-03", "FL-04", "FL-05"],
+    "tag": "funcoes",
+    "prompt": "Prática autônoma — Escreva no registro de Brites o nome da função predominante de cada mensagem. Nomes equivalentes valem (conativa ou apelativa, por exemplo); acentos não são cobrados aqui.",
+    "data": {
+      "template": "Gaspar a Anselmo: “Entregue-me as chaves até quinta-feira.” — função [[f1]].\nAnselmo, no diário: “Que tristeza ver estas estantes vazias!” — função [[f2]].\nPregoeiro, na praça: “A votação será na sexta-feira, ao meio-dia.” — função [[f3]].\nSentinela, entre as torres: “Torre oeste, está me ouvindo?” — função [[f4]].",
+      "blanks": [
+        { "id": "f1", "label": "Função da ordem de Gaspar", "accepted": ["conativa", "apelativa", "função conativa", "função apelativa"], "normalization": { "ignoreAccents": true }, "maxLength": 30 },
+        { "id": "f2", "label": "Função da frase do diário", "accepted": ["emotiva", "expressiva", "função emotiva", "função expressiva"], "normalization": { "ignoreAccents": true }, "maxLength": 30 },
+        { "id": "f3", "label": "Função do aviso do pregoeiro", "accepted": ["referencial", "informativa", "denotativa", "função referencial", "função informativa", "função denotativa"], "normalization": { "ignoreAccents": true }, "maxLength": 30 },
+        { "id": "f4", "label": "Função da pergunta da sentinela", "accepted": ["fática", "função fática"], "normalization": { "ignoreAccents": true }, "maxLength": 30 }
+      ]
+    },
+    "hints": {
+      "f1": "FL-04: o imperativo “Entregue-me” busca levar o destinatário a agir.",
+      "f2": "FL-03: “Que tristeza!” — de quem é o sentimento?",
+      "f3": "FL-02: a frase informa um fato sobre o assunto.",
+      "f4": "FL-05: a pergunta testa o contato, não o conteúdo."
+    },
+    "feedback": {
+      "correct": "Registro completo, com os nomes certos.",
+      "partial": "Parte dos nomes está certa. Confira as pistas.",
+      "incorrect": "Os nomes não conferem. Lembre o elemento em foco de cada função.",
+      "explanation": "Conativa ou apelativa (FL-04): ordem com foco no destinatário.\nEmotiva ou expressiva (FL-03): sentimento do emissor.\nReferencial, informativa ou denotativa (FL-02): informação sobre o assunto.\nFática (FL-05): verificação do contato.\nOs nomes equivalentes são aceitos, como prevê o material."
+    }
+  },
+  {
+    "id": "p2-eixos",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "ficha",
+    "skills": ["fl-h06"],
+    "rules": ["FL-09", "TT-01", "TT-02", "TT-03", "TT-06"],
+    "tag": "eixos",
+    "prompt": "Prática autônoma — Tipo e função são eixos diferentes. Para cada mensagem, indique a sequência tipológica e a função predominante.",
+    "data": {
+      "fields": [
+        {
+          "id": "tipo",
+          "label": "Tipo",
+          "options": [
+            { "id": "narrativo", "text": "Narrativo" },
+            { "id": "descritivo", "text": "Descritivo" },
+            { "id": "expositivo", "text": "Expositivo" },
+            { "id": "argumentativo", "text": "Argumentativo" },
+            { "id": "injuntivo", "text": "Injuntivo" }
+          ]
+        },
+        {
+          "id": "funcao",
+          "label": "Função",
+          "options": [
+            { "id": "referencial", "text": "Referencial" },
+            { "id": "emotiva", "text": "Emotiva" },
+            { "id": "conativa", "text": "Conativa" },
+            { "id": "fatica", "text": "Fática" },
+            { "id": "metalinguistica", "text": "Metalinguística" },
+            { "id": "poetica", "text": "Poética" }
+          ]
+        }
+      ],
+      "rows": [
+        { "id": "a", "text": "Placa na porta do arquivo: “Para entrar, apresente o selo da Câmara ao copista.”", "cells": { "tipo": ["injuntivo"], "funcao": ["conativa"] } },
+        { "id": "b", "text": "Relatório da guarda: “Na quinta-feira, o tesoureiro visitou o arquivo duas vezes e saiu com uma caixa.”", "cells": { "tipo": ["narrativo"], "funcao": ["referencial"] } },
+        { "id": "c", "text": "Carta de Anselmo à irmã: “Que triste está a minha querida sala de leitura: escura, fria, sem nenhum estudante!”", "cells": { "tipo": ["descritivo"], "funcao": ["emotiva"] } },
+        { "id": "d", "text": "Inventário: “A estante três é de carvalho, tem seis prateleiras e fica junto à janela.”", "cells": { "tipo": ["descritivo"], "funcao": ["referencial"] } }
+      ]
+    },
+    "hints": {
+      "a": "TT-06 e FL-04: a placa orienta uma ação de quem lê?",
+      "b": "TT-02 e FL-02: acontecimentos em sequência, relatados para informar.",
+      "c": "TT-03 e FL-03: o trecho caracteriza a sala, mas o foco está no fato ou no sentimento de quem escreve (“que triste”, “querida”)?",
+      "d": "TT-03 e FL-02: caracteriza a estante com dados objetivos."
+    },
+    "feedback": {
+      "correct": "Eixos separados: cada mensagem com seu tipo e sua função.",
+      "partial": "Parte das colunas está certa. Lembre: tipo é organização, função é foco.",
+      "incorrect": "As colunas se misturaram. Tipo e função respondem a perguntas diferentes (FL-09).",
+      "explanation": "FL-09: tipo e função respondem a perguntas diferentes.\nPlaca: injuntivo (TT-06) e conativa (FL-04) — orienta quem quer entrar.\nRelatório: narrativo (TT-02) e referencial (FL-02) — relata fatos para informar.\nCarta de Anselmo: descritivo (TT-03) e emotiva (FL-03) — caracteriza a sala, mas o foco é o sentimento (“que triste”, “querida”), como em F14.\nInventário: descritivo (TT-03) e referencial (FL-02) — a mesma organização, agora com foco na informação.\nComparar a carta com o inventário mostra que um trecho descritivo pode privilegiar a emoção ou a informação."
+    },
+    "clue": "Na quinta-feira, Gaspar saiu do arquivo com uma caixa. Na sexta, a estante três amanheceu sem o livro de terras."
+  },
+  {
+    "id": "r2-elementos",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "matching",
+    "skills": ["fl-h01", "fl-h04"],
+    "rules": ["FL-01"],
+    "tag": "elementos",
+    "prompt": "Revisão — Uma situação nova. Associe cada elemento da comunicação. Uma das opções não é elemento.",
+    "context": "Irmã Brites escreve em português, numa tábua de cera, um recado para o porteiro do arquivo: “A chave da sala dois está na gaveta do meio.”",
+    "data": {
+      "left": [
+        { "id": "emissor", "text": "Emissor" },
+        { "id": "receptor", "text": "Receptor (destinatário)" },
+        { "id": "codigo", "text": "Código" },
+        { "id": "canal", "text": "Canal (contato)" },
+        { "id": "mensagem", "text": "Mensagem" },
+        { "id": "referente", "text": "Referente (contexto)" }
+      ],
+      "right": [
+        { "id": "brites", "text": "Irmã Brites" },
+        { "id": "porteiro", "text": "O porteiro do arquivo" },
+        { "id": "portugues", "text": "A língua portuguesa" },
+        { "id": "tabua", "text": "A tábua de cera com o recado escrito" },
+        { "id": "enunciado", "text": "O enunciado “A chave da sala dois está na gaveta do meio.”" },
+        { "id": "lugar", "text": "O lugar onde está a chave da sala dois" },
+        { "id": "dia", "text": "O dia da semana em que o recado foi escrito" }
+      ],
+      "accepted": {
+        "emissor": ["brites"],
+        "receptor": ["porteiro"],
+        "codigo": ["portugues"],
+        "canal": ["tabua"],
+        "mensagem": ["enunciado"],
+        "referente": ["lugar"]
+      }
+    },
+    "hints": {
+      "codigo": "FL-01: o código é a língua, não o suporte em que se escreve.",
+      "canal": "FL-01: o canal é o meio que leva o recado até o porteiro.",
+      "mensagem": "FL-01: a mensagem é o enunciado escrito.",
+      "referente": "FL-01: o referente é o assunto do recado.",
+      "emissor": "FL-01: quem escreveu?",
+      "receptor": "FL-01: para quem foi escrito?"
+    },
+    "feedback": {
+      "correct": "Revisão feita: os seis elementos estão claros.",
+      "partial": "Parte certa. Confira código × canal e mensagem × referente.",
+      "incorrect": "Ainda não. Releia FL-01 no códice: as duas confusões comuns estão lá.",
+      "explanation": "Emissor: Brites. Receptor: o porteiro. Código: a língua portuguesa. Canal: a tábua de cera com o recado. Mensagem: o enunciado escrito. Referente: o lugar onde está a chave — o assunto. O dia da semana não é elemento da comunicação (FL-01)."
+    }
+  },
+  {
+    "id": "r2-funcoes",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "classification",
+    "skills": ["fl-h03", "fl-h02"],
+    "rules": ["FL-04", "FL-05", "FL-06", "FL-07"],
+    "tag": "funcoes",
+    "prompt": "Revisão — Mensagens novas. Classifique cada uma pela função predominante.",
+    "data": {
+      "categories": [
+        { "id": "referencial", "text": "Referencial" },
+        { "id": "emotiva", "text": "Emotiva" },
+        { "id": "conativa", "text": "Conativa" },
+        { "id": "fatica", "text": "Fática" },
+        { "id": "metalinguistica", "text": "Metalinguística" },
+        { "id": "poetica", "text": "Poética" }
+      ],
+      "items": [
+        { "id": "a", "text": "Aviso no mercado: “Moradores, compareçam à sessão de sexta e defendam o arquivo!”", "accepted": ["conativa"] },
+        { "id": "b", "text": "Brites, ao abrir a reunião: “Bom dia a todos! Estão me ouvindo aí no fundo?”", "accepted": ["fatica"] },
+        { "id": "c", "text": "Mestre-escola, aos alunos: “A palavra ‘arquivista’ significa ‘pessoa que cuida de um arquivo’.”", "accepted": ["metalinguistica"] },
+        { "id": "d", "text": "Canção dos copistas, feita para brincar com os sons: “Tinta tinge, tinta tece, tinta nunca se esquece.”", "accepted": ["poetica"] }
+      ]
+    },
+    "hints": {
+      "a": "FL-04: o aviso quer levar os moradores a agir?",
+      "b": "FL-05: a pergunta é sobre o contato ou sobre o conteúdo?",
+      "c": "FL-06: a frase fala da palavra ou do profissional?",
+      "d": "FL-07: a canção foi construída para os sons."
+    },
+    "feedback": {
+      "correct": "Revisão feita: quatro intenções reconhecidas.",
+      "partial": "Parte certa. Pergunte em que elemento está o foco.",
+      "incorrect": "Ainda não. Volte à lição das seis funções no códice.",
+      "explanation": "Conativa (FL-04): “compareçam… defendam” busca a ação dos moradores.\nFática (FL-05): “Bom dia! Estão me ouvindo?” abre e testa o contato, como em F13.\nMetalinguística (FL-06): explica o significado da palavra “arquivista”.\nPoética (FL-07): repetições sonoras (“tinta tinge, tinta tece”)."
+    }
+  },
+  {
+    "id": "r2-coexistencia",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "marcar-evidencias",
+    "skills": ["fl-h05", "fl-h03"],
+    "rules": ["FL-03", "FL-08", "FL-02"],
+    "tag": "coexistencia",
+    "prompt": "Revisão — Uma página do diário de Anselmo. A função predominante é a emotiva. Marque os três trechos que mais evidenciam o foco no emissor.",
+    "data": {
+      "segments": [
+        { "id": "s1", "text": "Quinta-feira." },
+        { "id": "s2", "text": "Que noite terrível!" },
+        { "id": "s3", "text": "Gaspar esteve aqui duas vezes." },
+        { "id": "s4", "text": "Tenho medo do que ele planeja." },
+        { "id": "s5", "text": "Levei o livro de terras para o arquivo reservado." },
+        { "id": "s6", "text": "Pobre Valmira, se soubesse!" }
+      ],
+      "targets": ["s2", "s4", "s6"],
+      "maxSelect": 4
+    },
+    "hints": {
+      "s1": "A data só situa a página: não expressa nada de quem escreve.",
+      "s3": "FL-02: informa um fato (a visita de Gaspar). É função secundária.",
+      "s5": "FL-02: informa uma ação de Anselmo, sem expressar sentimento.",
+      "faltou": "FL-03: procure exclamações e palavras de sentimento de quem escreve."
+    },
+    "feedback": {
+      "correct": "Evidências certas: o foco está em Anselmo e no que ele sente.",
+      "partial": "Algumas evidências estão certas; falta alguma (ou sobrou um trecho informativo).",
+      "incorrect": "Esses trechos informam, mas não mostram o sentimento de quem escreve.",
+      "explanation": "Emotiva predominante (FL-03, FL-08): “Que noite terrível!”, “Tenho medo do que ele planeja” e “Pobre Valmira, se soubesse!” expressam sentimentos e avaliações de Anselmo. “Gaspar esteve aqui duas vezes” e “Levei o livro de terras para o arquivo reservado” informam fatos (referencial, FL-02): funções secundárias que convivem com a predominante."
+    },
+    "clue": "No diário, Anselmo confessa: ele mesmo levou o livro de terras para o arquivo reservado."
+  },
+  {
+    "id": "r2-eixos",
+    "stage": "rede-de-mensageiros",
+    "mechanic": "ficha",
+    "skills": ["fl-h06"],
+    "rules": ["FL-09", "TT-02", "TT-06"],
+    "tag": "eixos",
+    "prompt": "Revisão — Duas mensagens novas. Indique a sequência tipológica e a função predominante de cada uma.",
+    "data": {
+      "fields": [
+        {
+          "id": "tipo",
+          "label": "Tipo",
+          "options": [
+            { "id": "narrativo", "text": "Narrativo" },
+            { "id": "descritivo", "text": "Descritivo" },
+            { "id": "expositivo", "text": "Expositivo" },
+            { "id": "argumentativo", "text": "Argumentativo" },
+            { "id": "injuntivo", "text": "Injuntivo" }
+          ]
+        },
+        {
+          "id": "funcao",
+          "label": "Função",
+          "options": [
+            { "id": "referencial", "text": "Referencial" },
+            { "id": "emotiva", "text": "Emotiva" },
+            { "id": "conativa", "text": "Conativa" },
+            { "id": "fatica", "text": "Fática" },
+            { "id": "metalinguistica", "text": "Metalinguística" },
+            { "id": "poetica", "text": "Poética" }
+          ]
+        }
+      ],
+      "rows": [
+        { "id": "a", "text": "Bilhete do capitão para a guarda: “Troquem a tranca da porta lateral antes do anoitecer.”", "cells": { "tipo": ["injuntivo"], "funcao": ["conativa"] } },
+        { "id": "b", "text": "Livro de ocorrências: “Na sexta-feira, o pregoeiro leu o aviso na praça e voltou à Câmara.”", "cells": { "tipo": ["narrativo"], "funcao": ["referencial"] } }
+      ]
+    },
+    "hints": {
+      "a": "TT-06 e FL-04: uma ordem dada à guarda.",
+      "b": "TT-02 e FL-02: um relato de fatos para informar."
+    },
+    "feedback": {
+      "correct": "Revisão feita: tipo e função separados.",
+      "partial": "Parte certa. Tipo é organização; função é foco.",
+      "incorrect": "Ainda não. Releia FL-09 no códice.",
+      "explanation": "Bilhete do capitão: injuntivo (TT-06) e conativa (FL-04).\nLivro de ocorrências: narrativo (TT-02) e referencial (FL-02).\nFL-09: são eixos distintos, mesmo quando as respostas parecem andar juntas."
+    }
+  },
+  {
+    "id": "p3-tese-brites",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h05"],
+    "rules": ["TT-05"],
+    "tag": "tese",
+    "prompt": "Prática guiada — No artigo de opinião de Irmã Brites, classifique cada frase como tese, argumento ou nenhum dos dois.",
+    "context": "Artigo de opinião afixado na porta da Câmara, assinado por Irmã Brites. As frases estão na ordem do texto.",
+    "data": {
+      "categories": [
+        { "id": "tese", "text": "Tese" },
+        { "id": "argumento", "text": "Argumento" },
+        { "id": "outro", "text": "Nem tese nem argumento" }
+      ],
+      "items": [
+        { "id": "a", "text": "O arquivo de Valmira deve continuar aberto.", "accepted": ["tese"] },
+        { "id": "b", "text": "É nele que estão os únicos registros das terras de 312 famílias.", "accepted": ["argumento"] },
+        { "id": "c", "text": "Além disso, estudantes de três vilas vizinhas consultam seus códices toda semana.", "accepted": ["argumento"] },
+        { "id": "d", "text": "Escrevo estas linhas à luz de uma vela, na sala de leitura.", "accepted": ["outro"] }
+      ],
+      "shuffle": false
+    },
+    "hints": {
+      "a": "TT-05: qual frase diz a posição que Brites defende?",
+      "b": "TT-05: a frase dá uma razão para aceitar a posição?",
+      "c": "TT-05: a frase dá uma razão para aceitar a posição?",
+      "d": "TT-05: a frase sustenta a posição ou só situa o texto (onde e como foi escrito)?"
+    },
+    "feedback": {
+      "correct": "Tese e argumentos no lugar.",
+      "partial": "Parte certa. Separe a posição das razões.",
+      "incorrect": "Ainda não. A tese é a posição; o argumento, a razão que a sustenta.",
+      "explanation": "Tese (TT-05): “O arquivo de Valmira deve continuar aberto” — a posição defendida.\nArgumentos (TT-05): os registros das terras de 312 famílias e o uso semanal por estudantes de três vilas — razões e dados que sustentam a tese. “Além disso” soma um segundo argumento.\n“Escrevo estas linhas à luz de uma vela” só situa o texto: não é tese nem argumento."
+    },
+    "clue": "Brites cita “312 famílias”. O número vem do livro de terras — o mesmo que sumiu da estante três."
+  },
+  {
+    "id": "p3-tese-gaspar",
+    "stage": "dossie-final",
+    "mechanic": "multiple-choice",
+    "skills": ["tt-h05"],
+    "rules": ["TT-05"],
+    "tag": "tese",
+    "prompt": "Prática autônoma — Qual é a tese defendida pelo tesoureiro neste discurso?",
+    "context": "Discurso de Gaspar Vilela na Câmara:\n“Valmira gasta trinta moedas por mês com o arquivo, e poucos moradores o visitam. Esse dinheiro faria mais bem na reforma da ponte. Por isso, o arquivo deve ser fechado.”",
+    "data": {
+      "options": [
+        { "id": "fechar", "text": "O arquivo deve ser fechado." },
+        { "id": "gasto", "text": "Valmira gasta trinta moedas por mês com o arquivo." },
+        { "id": "visitas", "text": "Poucos moradores visitam o arquivo." },
+        { "id": "ponte", "text": "O dinheiro faria mais bem na reforma da ponte." },
+        { "id": "terras", "text": "O arquivo guarda os registros de terras da cidade." }
+      ],
+      "correct": "fechar"
+    },
+    "hints": {
+      "gasto": "TT-05: esse dado é usado como razão. Qual posição ele sustenta?",
+      "visitas": "TT-05: esse fato é usado como razão. Qual posição ele sustenta?",
+      "ponte": "TT-05: essa comparação é uma razão. A que conclusão o “por isso” leva?",
+      "terras": "Essa frase nem aparece no discurso. Fique no texto dado."
+    },
+    "feedback": {
+      "correct": "Isso: a tese vem no fim, depois do “por isso”.",
+      "incorrect": "Essa frase é razão (ou nem está no texto). Procure a posição defendida.",
+      "explanation": "Tese (TT-05): “o arquivo deve ser fechado”, apresentada no fim como conclusão (“Por isso…”) — a tese pode aparecer depois dos argumentos.\nArgumentos: o gasto de trinta moedas por mês, as poucas visitas e o melhor uso do dinheiro na ponte. Os dados objetivos funcionam como argumentos.\nA frase sobre os registros de terras não está no discurso."
+    },
+    "clue": "Gaspar quer fechar o arquivo e “reformar a ponte”, mas não diz uma palavra sobre o livro de terras. Sem ele, ninguém prova de quem são as terras junto à ponte."
+  },
+  {
+    "id": "p3-fichas",
+    "stage": "dossie-final",
+    "mechanic": "ficha",
+    "skills": ["tt-h01", "fl-h06", "tt-h06"],
+    "rules": ["TT-01", "TT-08", "FL-09", "TT-02", "TT-04", "TT-06", "FL-02", "FL-04", "FL-06"],
+    "tag": "fichas",
+    "prompt": "Prática guiada — Monte as fichas do dossiê. Para cada documento, indique o gênero, a sequência tipológica predominante e a função da linguagem predominante.",
+    "context": "Gênero: que forma social é esta? Tipo: como o texto se organiza? Função: em que elemento está o foco?",
+    "data": {
+      "fields": [
+        {
+          "id": "genero",
+          "label": "Gênero",
+          "options": [
+            { "id": "receita", "text": "Receita culinária" },
+            { "id": "noticia", "text": "Notícia" },
+            { "id": "verbete", "text": "Verbete" },
+            { "id": "manual", "text": "Manual" },
+            { "id": "artigo", "text": "Artigo de opinião" },
+            { "id": "conto", "text": "Conto" }
+          ]
+        },
+        {
+          "id": "tipo",
+          "label": "Tipo",
+          "options": [
+            { "id": "narrativo", "text": "Narrativo" },
+            { "id": "descritivo", "text": "Descritivo" },
+            { "id": "expositivo", "text": "Expositivo" },
+            { "id": "argumentativo", "text": "Argumentativo" },
+            { "id": "injuntivo", "text": "Injuntivo" }
+          ]
+        },
+        {
+          "id": "funcao",
+          "label": "Função",
+          "options": [
+            { "id": "referencial", "text": "Referencial" },
+            { "id": "emotiva", "text": "Emotiva" },
+            { "id": "conativa", "text": "Conativa" },
+            { "id": "fatica", "text": "Fática" },
+            { "id": "metalinguistica", "text": "Metalinguística" },
+            { "id": "poetica", "text": "Poética" }
+          ]
+        }
+      ],
+      "rows": [
+        { "id": "receita", "text": "Receita do pão de mel do mosteiro: “Misture o mel à farinha, junte duas gemas e asse em forno brando.”", "cells": { "genero": ["receita"], "tipo": ["injuntivo"], "funcao": ["conativa"] } },
+        { "id": "noticia", "text": "Folha do pregoeiro, afixada na praça com título e data: “Na noite de ontem, o arquivista Anselmo deixou o arquivo e não voltou para casa. A guarda procura pistas.”", "cells": { "genero": ["noticia"], "tipo": ["narrativo"], "funcao": ["referencial"] } },
+        { "id": "verbete", "text": "Dicionário do arquivo: “Foral: substantivo masculino; documento que registrava os direitos e deveres de uma vila.”", "cells": { "genero": ["verbete"], "tipo": ["expositivo"], "funcao": ["metalinguistica"] } }
+      ],
+      "shuffle": false
+    },
+    "hints": {
+      "receita": "TT-08, TT-06 e FL-04: orienta um preparo, com verbos que dizem ao leitor o que fazer.",
+      "noticia": "TT-08, TT-02 e FL-02: comunica um acontecimento de interesse público, relatando-o para informar.",
+      "verbete": "TT-08, TT-04 e FL-06: apresenta informação sobre um termo — a linguagem falando de uma palavra."
+    },
+    "feedback": {
+      "correct": "Três fichas impecáveis.",
+      "partial": "Parte das fichas está certa. Cada coluna responde a uma pergunta diferente.",
+      "incorrect": "As fichas ficaram trocadas. Use as três perguntas do contexto.",
+      "explanation": "Receita do pão de mel: gênero receita culinária (TT-08), tipo injuntivo (“misture… junte… asse”, TT-06), função conativa (orienta o destinatário, FL-04) — como em F15.\nFolha do pregoeiro: gênero notícia (TT-08), tipo narrativo (relata o que aconteceu, TT-02), função referencial (informa, FL-02).\nDicionário: gênero verbete (TT-08), tipo expositivo (define, TT-04), função metalinguística (explica uma palavra do código, FL-06), como em F09.\nTT-01 e FL-09: cada coluna responde a uma pergunta diferente."
+    },
+    "clue": "Na margem do dicionário, ao lado de “foral”, Anselmo anotou: “O de Valmira está comigo, junto ao livro de terras.”"
+  },
+  {
+    "id": "p3-cruzar",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h03", "tt-h02"],
+    "rules": ["TT-02", "TT-04", "TT-05", "TT-06"],
+    "tag": "fichas",
+    "prompt": "Prática autônoma — Cruze os documentos: o mesmo número, “312 famílias”, aparece em quatro papéis. Classifique a sequência tipológica de cada trecho.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "Relatório do arquivo: “O livro de terras registra as propriedades de 312 famílias.”", "accepted": ["expositivo"] },
+        { "id": "b", "text": "Artigo de Brites: “O arquivo não pode fechar, pois guarda os registros de 312 famílias.”", "accepted": ["argumentativo"] },
+        { "id": "c", "text": "Aviso do pregoeiro: “Moradores, compareçam à sessão de sexta-feira e defendam os registros das 312 famílias.”", "accepted": ["injuntivo"] },
+        { "id": "d", "text": "Livro de ocorrências: “Na sexta-feira, as 312 famílias foram chamadas à Câmara e esperaram até o anoitecer.”", "accepted": ["narrativo"] }
+      ]
+    },
+    "hints": {
+      "a": "TT-04 × TT-05: o número só informa ou sustenta uma tese?",
+      "b": "TT-04 × TT-05: o número só informa ou sustenta uma tese?",
+      "c": "TT-06: o trecho orienta a ação dos moradores?",
+      "d": "TT-02: o trecho relata o que aconteceu?"
+    },
+    "feedback": {
+      "correct": "Documentos cruzados: o mesmo dado, quatro papéis.",
+      "partial": "Parte certa. O dado é o mesmo; o papel dele muda.",
+      "incorrect": "Ainda não. Pergunte o que cada trecho faz com o número.",
+      "explanation": "Expositivo (TT-04): o relatório só informa o número.\nArgumentativo (TT-05): no artigo, o número sustenta a tese “o arquivo não pode fechar” — dados objetivos podem ter função argumentativa.\nInjuntivo (TT-06): o aviso orienta os moradores (“compareçam… defendam”).\nNarrativo (TT-02): o livro de ocorrências relata o que aconteceu na sexta-feira."
+    },
+    "clue": "Todos os papéis concordam: 312 famílias dependem do livro de terras. É exatamente ele que precisa desaparecer para o plano de Gaspar dar certo."
+  },
+  {
+    "id": "p3-justificar",
+    "stage": "dossie-final",
+    "mechanic": "marcar-evidencias",
+    "skills": ["tt-h04", "fl-h05"],
+    "rules": ["TT-07", "TT-06", "TT-08", "FL-04", "FL-08"],
+    "tag": "fichas",
+    "prompt": "Prática autônoma — O requerimento de Brites formaliza um pedido: a sequência predominante solicita uma ação do Conselho (TT-06) e a função predominante é a conativa (FL-04). Marque os dois trechos que formulam o pedido.",
+    "context": "Requerimento entregue por Irmã Brites ao Conselho.",
+    "data": {
+      "segments": [
+        { "id": "s1", "text": "Ao Conselho de Valmira." },
+        { "id": "s2", "text": "Eu, Brites de Alvarenga, copista do arquivo," },
+        { "id": "s3", "text": "venho requerer acesso ao livro de atas da última sessão." },
+        { "id": "s4", "text": "Na sexta-feira passada, a ata foi retirada da estante sem registro de empréstimo." },
+        { "id": "s5", "text": "Peço que o livro me seja entregue até amanhã." },
+        { "id": "s6", "text": "Nestes termos, peço deferimento." }
+      ],
+      "targets": ["s3", "s5"],
+      "acceptable": ["s6"],
+      "maxSelect": 3
+    },
+    "hints": {
+      "s1": "É o endereçamento: indica o destinatário, mas não formula o pedido.",
+      "s2": "Identifica o emissor; não pede nada ainda.",
+      "s4": "TT-07: este trecho relata um fato (sequência narrativa secundária) que justifica o pedido, mas não é o pedido.",
+      "faltou": "TT-06 e FL-04: procure os verbos de pedido dirigidos ao Conselho (“requerer”, “peço que…”)."
+    },
+    "feedback": {
+      "correct": "Pedido provado com os trechos certos.",
+      "partial": "Uma evidência certa; falta a outra (ou sobrou um trecho que não é pedido).",
+      "incorrect": "Esses trechos não formulam o pedido. Veja as pistas.",
+      "explanation": "TT-08: o requerimento formaliza um pedido. A sequência predominante solicita uma ação do destinatário (TT-06), e a função predominante é a conativa (FL-04). As evidências são “venho requerer acesso ao livro de atas” e “Peço que o livro me seja entregue até amanhã”.\n“Nestes termos, peço deferimento” também é fórmula de pedido: marcá-la não tira ponto.\n“Na sexta-feira passada, a ata foi retirada…” é um relato (TT-02) que justifica o pedido: sequência secundária (TT-07). Endereçamento e identificação apenas situam o texto."
+    },
+    "clue": "A ata da última sessão também sumiu. Nela, Gaspar propôs vender as terras junto à ponte assim que o arquivo fechasse."
+  },
+  {
+    "id": "r3-tese",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h05"],
+    "rules": ["TT-05"],
+    "tag": "tese",
+    "prompt": "Revisão — Um texto novo. Classifique cada frase como tese, argumento ou nenhum dos dois.",
+    "context": "Carta da moleira Inês ao Conselho. As frases estão na ordem do texto.",
+    "data": {
+      "categories": [
+        { "id": "tese", "text": "Tese" },
+        { "id": "argumento", "text": "Argumento" },
+        { "id": "outro", "text": "Nem tese nem argumento" }
+      ],
+      "items": [
+        { "id": "a", "text": "A ponte velha precisa ser reformada antes do inverno.", "accepted": ["tese"] },
+        { "id": "b", "text": "Na última cheia, a água passou por cima do tabuleiro.", "accepted": ["argumento"] },
+        { "id": "c", "text": "Na semana passada, duas carroças quase caíram no rio.", "accepted": ["argumento"] },
+        { "id": "d", "text": "Envio esta carta pelo filho do ferreiro.", "accepted": ["outro"] }
+      ],
+      "shuffle": false
+    },
+    "hints": {
+      "a": "TT-05: qual é a posição defendida?",
+      "b": "TT-05: este fato sustenta a posição?",
+      "c": "TT-05: este fato sustenta a posição?",
+      "d": "TT-05: esta frase sustenta algo ou só informa como a carta chegou?"
+    },
+    "feedback": {
+      "correct": "Revisão feita: tese e argumentos separados.",
+      "partial": "Parte certa. Separe a posição das razões.",
+      "incorrect": "Ainda não. Releia TT-05 no códice.",
+      "explanation": "Tese (TT-05): “A ponte velha precisa ser reformada antes do inverno.”\nArgumentos: a água passando por cima do tabuleiro e as carroças que quase caíram — fatos usados como razões.\n“Envio esta carta pelo filho do ferreiro” só informa como a carta foi entregue."
+    }
+  },
+  {
+    "id": "r3-fichas",
+    "stage": "dossie-final",
+    "mechanic": "ficha",
+    "skills": ["tt-h01", "fl-h06"],
+    "rules": ["TT-01", "TT-08", "FL-09"],
+    "tag": "fichas",
+    "prompt": "Revisão — Dois documentos novos. Indique o gênero, o tipo predominante e a função predominante de cada um.",
+    "data": {
+      "fields": [
+        {
+          "id": "genero",
+          "label": "Gênero",
+          "options": [
+            { "id": "noticia", "text": "Notícia" },
+            { "id": "manual", "text": "Manual" },
+            { "id": "receita", "text": "Receita culinária" },
+            { "id": "verbete", "text": "Verbete" },
+            { "id": "conto", "text": "Conto" }
+          ]
+        },
+        {
+          "id": "tipo",
+          "label": "Tipo",
+          "options": [
+            { "id": "narrativo", "text": "Narrativo" },
+            { "id": "descritivo", "text": "Descritivo" },
+            { "id": "expositivo", "text": "Expositivo" },
+            { "id": "argumentativo", "text": "Argumentativo" },
+            { "id": "injuntivo", "text": "Injuntivo" }
+          ]
+        },
+        {
+          "id": "funcao",
+          "label": "Função",
+          "options": [
+            { "id": "referencial", "text": "Referencial" },
+            { "id": "emotiva", "text": "Emotiva" },
+            { "id": "conativa", "text": "Conativa" },
+            { "id": "fatica", "text": "Fática" },
+            { "id": "metalinguistica", "text": "Metalinguística" },
+            { "id": "poetica", "text": "Poética" }
+          ]
+        }
+      ],
+      "rows": [
+        { "id": "noticia", "text": "Folha do pregoeiro, com título e data: “Ontem à tarde, a ponte velha rachou depois da chuva, e a guarda fechou a passagem.”", "cells": { "genero": ["noticia"], "tipo": ["narrativo"], "funcao": ["referencial"] } },
+        { "id": "manual", "text": "Manual do encadernador: “Costure os cadernos com linha encerada e prenda as correias na capa.”", "cells": { "genero": ["manual"], "tipo": ["injuntivo"], "funcao": ["conativa"] } }
+      ]
+    },
+    "hints": {
+      "noticia": "TT-08, TT-02 e FL-02: acontecimento de interesse público, relatado para informar.",
+      "manual": "TT-08, TT-06 e FL-04: ensina um procedimento, dizendo ao leitor o que fazer."
+    },
+    "feedback": {
+      "correct": "Revisão feita: duas fichas completas.",
+      "partial": "Parte certa. Cada coluna é uma pergunta diferente.",
+      "incorrect": "Ainda não. Releia a lição das fichas no códice.",
+      "explanation": "Folha do pregoeiro: notícia (TT-08), narrativo (TT-02), referencial (FL-02).\nManual do encadernador: manual (TT-08), injuntivo (TT-06), conativa (FL-04), como em F15.\nTT-01 e FL-09: gênero, tipo e função são classificações independentes."
+    }
+  },
+  {
+    "id": "d01a",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h02"],
+    "rules": ["TT-02", "TT-03", "TT-06"],
+    "prompt": "Dossiê — Classifique cada trecho pela sequência tipológica.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "O mensageiro atravessou a ponte, parou na taverna e seguiu para o norte.", "accepted": ["narrativo"] },
+        { "id": "b", "text": "Para atravessar a ponte à noite, o viajante deve levar uma lanterna acesa.", "accepted": ["injuntivo"] },
+        { "id": "c", "text": "A taverna da ponte tem teto baixo, bancos de pinho e uma lareira sempre acesa.", "accepted": ["descritivo"] }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Narrativo (TT-02): “atravessou… parou… seguiu” relata ações encadeadas no tempo.\nInjuntivo (TT-06): “deve levar uma lanterna” orienta a conduta do viajante, sem imperativo.\nDescritivo (TT-03): características da taverna (teto baixo, bancos de pinho, lareira)."
+    }
+  },
+  {
+    "id": "d01b",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h02"],
+    "rules": ["TT-02", "TT-04", "TT-05"],
+    "prompt": "Dossiê — Classifique cada trecho pela sequência tipológica.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "Uma ata é o registro escrito do que foi discutido e decidido numa reunião.", "accepted": ["expositivo"] },
+        { "id": "b", "text": "A reunião deveria ser aberta ao público, pois o assunto interessa a toda a cidade.", "accepted": ["argumentativo"] },
+        { "id": "c", "text": "Na sessão de ontem, o presidente abriu os trabalhos e leu a carta do bispo.", "accepted": ["narrativo"] }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Expositivo (TT-04): define o que é uma ata.\nArgumentativo (TT-05): tese “deveria ser aberta ao público” e razão “pois o assunto interessa a toda a cidade”.\nNarrativo (TT-02): “abriu os trabalhos e leu a carta” relata o que aconteceu na sessão."
+    }
+  },
+  {
+    "id": "d02a",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h03"],
+    "rules": ["TT-02", "TT-04", "TT-05", "TT-06"],
+    "prompt": "Dossiê — Dois pares parecidos. Classifique cada trecho pela sequência tipológica.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "Do inventário: “A sala dois guarda 120 mapas antigos.”", "accepted": ["expositivo"] },
+        { "id": "b", "text": "Da carta do cartógrafo: “A sala dois precisa de janelas novas: guarda 120 mapas antigos, e a umidade já manchou vários.”", "accepted": ["argumentativo"] },
+        { "id": "c", "text": "A copista abriu o mapa, mediu a estrada e anotou a distância.", "accepted": ["narrativo"] },
+        { "id": "d", "text": "Abra o mapa, meça a estrada e anote a distância.", "accepted": ["injuntivo"] }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Expositivo (TT-04): no inventário, o número só informa.\nArgumentativo (TT-05): o mesmo número, com a umidade, sustenta a tese “precisa de janelas novas”.\nNarrativo (TT-02): relata o que a copista fez.\nInjuntivo (TT-06): as mesmas ações, agora como instrução ao leitor."
+    }
+  },
+  {
+    "id": "d02b",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h03"],
+    "rules": ["TT-02", "TT-03", "TT-04", "TT-05"],
+    "prompt": "Dossiê — Dois pares parecidos. Classifique cada trecho pela sequência tipológica.",
+    "data": {
+      "categories": [
+        { "id": "narrativo", "text": "Narrativo" },
+        { "id": "descritivo", "text": "Descritivo" },
+        { "id": "expositivo", "text": "Expositivo" },
+        { "id": "argumentativo", "text": "Argumentativo" },
+        { "id": "injuntivo", "text": "Injuntivo" }
+      ],
+      "items": [
+        { "id": "a", "text": "O sino da torre é de bronze escuro, rachado na borda e coberto de musgo.", "accepted": ["descritivo"] },
+        { "id": "b", "text": "O sineiro subiu a torre, limpou o musgo e tocou o sino.", "accepted": ["narrativo"] },
+        { "id": "c", "text": "Do inventário: “A torre do sino tem quarenta degraus.”", "accepted": ["expositivo"] },
+        { "id": "d", "text": "Da carta dos moradores: “A torre do sino precisa de um corrimão: tem quarenta degraus, e dois idosos já caíram neles.”", "accepted": ["argumentativo"] }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Descritivo (TT-03): características do sino (bronze escuro, rachado, coberto de musgo).\nNarrativo (TT-02): “subiu… limpou… tocou” relata ações encadeadas.\nExpositivo (TT-04): no inventário, o número só informa.\nArgumentativo (TT-05): o mesmo número, com as quedas, sustenta a tese “precisa de um corrimão”."
+    }
+  },
+  {
+    "id": "d03a",
+    "stage": "dossie-final",
+    "mechanic": "multiple-choice",
+    "skills": ["tt-h01"],
+    "rules": ["TT-01", "TT-06", "TT-08"],
+    "prompt": "Dossiê — Qual alternativa separa corretamente o gênero e o tipo predominante deste documento?",
+    "context": "Documento afixado pela Câmara na praça:\n“Seleção de copistas. Os interessados devem apresentar-se no dia 3, com pena e tinta próprias. Só serão aceitos candidatos maiores de dezesseis anos.”",
+    "data": {
+      "options": [
+        { "id": "certa", "text": "Gênero: edital. Tipo predominante: injuntivo." },
+        { "id": "invertida", "text": "Gênero: injuntivo. Tipo predominante: edital." },
+        { "id": "noticia", "text": "Gênero: notícia. Tipo predominante: narrativo." },
+        { "id": "narrativo", "text": "Gênero: edital. Tipo predominante: narrativo." },
+        { "id": "iguais", "text": "Gênero e tipo são a mesma coisa aqui: edital." }
+      ],
+      "correct": "certa"
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Gênero edital (TT-08): divulga as regras e as condições de um procedimento — a seleção de copistas.\nTipo injuntivo (TT-06): “devem apresentar-se” e “só serão aceitos” prescrevem condutas e condições, sem imperativo.\nTT-01: gênero é a forma social; tipo é a organização. “Injuntivo” não é gênero, “edital” não é tipo, e nada no texto relata acontecimentos."
+    }
+  },
+  {
+    "id": "d03b",
+    "stage": "dossie-final",
+    "mechanic": "multiple-choice",
+    "skills": ["tt-h01"],
+    "rules": ["TT-01", "TT-05", "TT-08"],
+    "prompt": "Dossiê — Qual alternativa separa corretamente o gênero e o tipo predominante deste documento?",
+    "context": "Folha de Valmira, coluna assinada pelo mestre-escola:\n“As aulas deveriam começar uma hora mais tarde. No inverno, as crianças atravessam a ponte ainda no escuro, e várias já escorregaram no gelo.”",
+    "data": {
+      "options": [
+        { "id": "certa", "text": "Gênero: artigo de opinião. Tipo predominante: argumentativo." },
+        { "id": "invertida", "text": "Gênero: argumentativo. Tipo predominante: artigo de opinião." },
+        { "id": "noticia", "text": "Gênero: notícia. Tipo predominante: expositivo." },
+        { "id": "conto", "text": "Gênero: conto. Tipo predominante: narrativo." },
+        { "id": "iguais", "text": "Gênero e tipo são a mesma coisa aqui: artigo de opinião." }
+      ],
+      "correct": "certa"
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Gênero artigo de opinião (TT-08): sustenta um posicionamento, numa coluna assinada.\nTipo argumentativo (TT-05): tese “as aulas deveriam começar uma hora mais tarde” e argumentos (a travessia no escuro, as quedas no gelo), como em T04.\nTT-01: “argumentativo” é tipo, não gênero; a coluna não relata um acontecimento de interesse público nem constrói ficção."
+    }
+  },
+  {
+    "id": "d04a",
+    "stage": "dossie-final",
+    "mechanic": "multiple-choice",
+    "skills": ["tt-h04"],
+    "rules": ["TT-07", "TT-02", "TT-03"],
+    "prompt": "Dossiê — Leia o texto inteiro. Qual alternativa descreve a sequência predominante e a secundária?",
+    "context": "Conto copiado por Anselmo — “O guardião das chaves”\nO porão era úmido e baixo, com paredes verdes de limo. Naquela noite, o guardião desceu com uma tocha, ouviu um rangido atrás dos barris e correu até a escada. Tropeçou, deixou cair as chaves e, quando se levantou, viu que a porta do porão já estava trancada por fora.",
+    "data": {
+      "options": [
+        { "id": "narrativa", "text": "Narrativa predominante, com um trecho descritivo secundário." },
+        { "id": "descritiva", "text": "Descritiva predominante, com um trecho narrativo secundário." },
+        { "id": "expositiva", "text": "Expositiva predominante, porque o texto explica como é um porão." },
+        { "id": "injuntiva", "text": "Injuntiva predominante, porque o guardião segue um procedimento." },
+        { "id": "argumentativa", "text": "Argumentativa predominante, porque o conto defende uma ideia." }
+      ],
+      "correct": "narrativa"
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "TT-07: o conto constrói uma narrativa ficcional, e quase todo o texto encadeia acontecimentos (“desceu… ouviu… correu… tropeçou… deixou cair… viu”, TT-02). A primeira frase caracteriza o porão (TT-03): é uma descrição secundária, inserida na narrativa, como em T12."
+    }
+  },
+  {
+    "id": "d04b",
+    "stage": "dossie-final",
+    "mechanic": "multiple-choice",
+    "skills": ["tt-h04"],
+    "rules": ["TT-07", "TT-04", "TT-06"],
+    "prompt": "Dossiê — Leia o texto inteiro. Qual alternativa descreve a sequência predominante e a secundária?",
+    "context": "Folheto da guarda — “Em caso de incêndio no arquivo”\nO fogo se espalha depressa entre os pergaminhos, porque eles são secos e ficam encostados uns nos outros. Ao ver fumaça, toque o sino da escada. Retire primeiro os livros de terras, depois as atas. Não jogue água sobre os códices: abafe as chamas com mantas de lã. Feche as portas ao sair.",
+    "data": {
+      "options": [
+        { "id": "injuntiva", "text": "Injuntiva predominante, com uma abertura expositiva secundária." },
+        { "id": "expositiva", "text": "Expositiva predominante, com instruções secundárias." },
+        { "id": "argumentativa", "text": "Argumentativa predominante, porque “porque” introduz uma tese." },
+        { "id": "narrativa", "text": "Narrativa predominante, porque as ações aparecem em ordem." },
+        { "id": "descritiva", "text": "Descritiva predominante, porque o texto caracteriza os pergaminhos." }
+      ],
+      "correct": "injuntiva"
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "TT-07: a finalidade do folheto é orientar a ação em caso de incêndio, e a maior parte do texto são instruções (“toque… Retire… Não jogue… abafe… Feche”, TT-06). A primeira frase explica por que o fogo se espalha (TT-04): abertura expositiva, como em T11. O “porque” marca causa e efeito, não uma tese (TT-05); a ordem das ações é de procedimento, não de relato (TT-02)."
+    }
+  },
+  {
+    "id": "d05a",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h05"],
+    "rules": ["TT-05"],
+    "prompt": "Dossiê — Classifique cada frase como tese, argumento ou nenhum dos dois.",
+    "context": "Carta de um mercador de tecidos à Câmara. As frases estão na ordem do texto.",
+    "data": {
+      "categories": [
+        { "id": "tese", "text": "Tese" },
+        { "id": "argumento", "text": "Argumento" },
+        { "id": "outro", "text": "Nem tese nem argumento" }
+      ],
+      "items": [
+        { "id": "a", "text": "A feira deveria voltar para a praça central.", "accepted": ["tese"] },
+        { "id": "b", "text": "Lá, os viajantes que chegam pela estrada a encontram logo.", "accepted": ["argumento"] },
+        { "id": "c", "text": "No campo do moinho, onde ela está agora, as barracas alagam a cada chuva.", "accepted": ["argumento"] },
+        { "id": "d", "text": "Escrevo da minha banca, no fim da tarde.", "accepted": ["outro"] }
+      ],
+      "shuffle": false
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Tese (TT-05): “A feira deveria voltar para a praça central.”\nArgumentos: os viajantes encontram a feira logo na praça, e no campo do moinho as barracas alagam — razões que sustentam a posição.\n“Escrevo da minha banca, no fim da tarde” só situa o texto."
+    }
+  },
+  {
+    "id": "d05b",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["tt-h05"],
+    "rules": ["TT-05"],
+    "prompt": "Dossiê — Classifique cada frase como tese, argumento ou nenhum dos dois.",
+    "context": "Discurso de uma conselheira na Câmara. As frases estão na ordem do texto.",
+    "data": {
+      "categories": [
+        { "id": "tese", "text": "Tese" },
+        { "id": "argumento", "text": "Argumento" },
+        { "id": "outro", "text": "Nem tese nem argumento" }
+      ],
+      "items": [
+        { "id": "a", "text": "Peço licença ao presidente para falar.", "accepted": ["outro"] },
+        { "id": "b", "text": "Os sinos não devem tocar antes das seis da manhã.", "accepted": ["tese"] },
+        { "id": "c", "text": "Muitos moradores trabalham até tarde nas tecelagens e precisam descansar.", "accepted": ["argumento"] },
+        { "id": "d", "text": "Além disso, o toque das cinco assusta os animais do mercado e causa correria.", "accepted": ["argumento"] }
+      ],
+      "shuffle": false
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "“Peço licença ao presidente para falar” é só a abertura do discurso: não é tese nem argumento.\nTese (TT-05): “Os sinos não devem tocar antes das seis da manhã.”\nArgumentos: o descanso de quem trabalha até tarde e a correria causada pelo toque das cinco — “Além disso” soma a segunda razão."
+    }
+  },
+  {
+    "id": "d06a",
+    "stage": "dossie-final",
+    "mechanic": "matching",
+    "skills": ["tt-h06"],
+    "rules": ["TT-08"],
+    "prompt": "Dossiê — Associe cada situação ao gênero textual.",
+    "data": {
+      "left": [
+        { "id": "a", "text": "Texto da Folha de Valmira que relata, com título e data, a enchente de ontem no bairro do porto." },
+        { "id": "b", "text": "Folha com o modo de preparo do bolo de castanhas da padaria." },
+        { "id": "c", "text": "Pedido formal de um ferreiro à Câmara para abrir uma oficina junto à muralha." },
+        { "id": "d", "text": "Cartaz que convida os moradores a experimentar o novo pão da padaria do largo." }
+      ],
+      "right": [
+        { "id": "noticia", "text": "Notícia" },
+        { "id": "receita", "text": "Receita culinária" },
+        { "id": "requerimento", "text": "Requerimento" },
+        { "id": "anuncio", "text": "Anúncio" },
+        { "id": "verbete", "text": "Verbete" },
+        { "id": "conto", "text": "Conto" }
+      ],
+      "accepted": { "a": ["noticia"], "b": ["receita"], "c": ["requerimento"], "d": ["anuncio"] }
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "TT-08: notícia comunica acontecimento de interesse público (a enchente, com título e data); receita culinária orienta preparo (o bolo); requerimento formaliza pedido (a oficina); anúncio promove produto (o pão novo)."
+    }
+  },
+  {
+    "id": "d06b",
+    "stage": "dossie-final",
+    "mechanic": "matching",
+    "skills": ["tt-h06"],
+    "rules": ["TT-08"],
+    "prompt": "Dossiê — Associe cada situação ao gênero textual.",
+    "data": {
+      "left": [
+        { "id": "a", "text": "Folheto que ensina, passo a passo, a montar e regular o relógio de água da torre." },
+        { "id": "b", "text": "História inventada sobre uma coruja que aprendeu a ler os livros do arquivo." },
+        { "id": "c", "text": "Folha afixada pela Câmara com as regras e o prazo de inscrição no torneio de arqueiros." },
+        { "id": "d", "text": "Registro das atividades e das despesas do arquivo durante o mês de outubro." }
+      ],
+      "right": [
+        { "id": "manual", "text": "Manual" },
+        { "id": "conto", "text": "Conto" },
+        { "id": "edital", "text": "Edital" },
+        { "id": "relatorio", "text": "Relatório" },
+        { "id": "artigo", "text": "Artigo de opinião" },
+        { "id": "noticia", "text": "Notícia" }
+      ],
+      "accepted": { "a": ["manual"], "b": ["conto"], "c": ["edital"], "d": ["relatorio"] }
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "TT-08: manual ensina procedimentos (o relógio de água); conto constrói narrativa ficcional (a coruja leitora); edital divulga regras e condições de um procedimento (o torneio); relatório registra fatos e atividades (o mês de outubro do arquivo)."
+    }
+  },
+  {
+    "id": "d07a",
+    "stage": "dossie-final",
+    "mechanic": "matching",
+    "skills": ["fl-h01"],
+    "rules": ["FL-01"],
+    "prompt": "Dossiê — Associe cada elemento da comunicação à parte da situação que o representa. Uma opção não é elemento.",
+    "context": "O ferreiro Martim escreve em português uma carta ao irmão, que mora na vila vizinha, e a entrega a um mensageiro a cavalo: “A estrada do moinho está alagada.”",
+    "data": {
+      "left": [
+        { "id": "emissor", "text": "Emissor" },
+        { "id": "receptor", "text": "Receptor (destinatário)" },
+        { "id": "codigo", "text": "Código" },
+        { "id": "canal", "text": "Canal (contato)" },
+        { "id": "mensagem", "text": "Mensagem" },
+        { "id": "referente", "text": "Referente (contexto)" }
+      ],
+      "right": [
+        { "id": "martim", "text": "O ferreiro Martim" },
+        { "id": "irmao", "text": "O irmão de Martim" },
+        { "id": "portugues", "text": "A língua portuguesa" },
+        { "id": "carta", "text": "A carta escrita, levada pelo mensageiro a cavalo" },
+        { "id": "enunciado", "text": "O enunciado “A estrada do moinho está alagada.”" },
+        { "id": "alagamento", "text": "O alagamento da estrada do moinho" },
+        { "id": "vila", "text": "A vila vizinha" }
+      ],
+      "accepted": {
+        "emissor": ["martim"],
+        "receptor": ["irmao"],
+        "codigo": ["portugues"],
+        "canal": ["carta"],
+        "mensagem": ["enunciado"],
+        "referente": ["alagamento"]
+      }
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "FL-01: emissor, Martim; receptor, o irmão; código, a língua portuguesa; canal, a carta levada pelo mensageiro; mensagem, o enunciado escrito; referente, o alagamento da estrada — o assunto. A vila vizinha é só onde o irmão mora."
+    }
+  },
+  {
+    "id": "d07b",
+    "stage": "dossie-final",
+    "mechanic": "matching",
+    "skills": ["fl-h01"],
+    "rules": ["FL-01"],
+    "prompt": "Dossiê — Associe cada elemento da comunicação à parte da situação que o representa. Uma opção não é elemento.",
+    "context": "Na feira, a vendedora Leonor diz em voz alta, em português, aos fregueses diante da banca: “As maçãs de hoje vieram do pomar do mosteiro.”",
+    "data": {
+      "left": [
+        { "id": "emissor", "text": "Emissor" },
+        { "id": "receptor", "text": "Receptor (destinatário)" },
+        { "id": "codigo", "text": "Código" },
+        { "id": "canal", "text": "Canal (contato)" },
+        { "id": "mensagem", "text": "Mensagem" },
+        { "id": "referente", "text": "Referente (contexto)" }
+      ],
+      "right": [
+        { "id": "leonor", "text": "A vendedora Leonor" },
+        { "id": "fregueses", "text": "Os fregueses diante da banca" },
+        { "id": "portugues", "text": "A língua portuguesa" },
+        { "id": "voz", "text": "A voz de Leonor, na conversa presencial" },
+        { "id": "enunciado", "text": "O enunciado “As maçãs de hoje vieram do pomar do mosteiro.”" },
+        { "id": "origem", "text": "A origem das maçãs vendidas no dia" },
+        { "id": "banca", "text": "A banca de frutas" }
+      ],
+      "accepted": {
+        "emissor": ["leonor"],
+        "receptor": ["fregueses"],
+        "codigo": ["portugues"],
+        "canal": ["voz"],
+        "mensagem": ["enunciado"],
+        "referente": ["origem"]
+      }
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "FL-01: emissor, Leonor; receptor, os fregueses; código, a língua portuguesa; canal, a voz na conversa presencial; mensagem, o enunciado dito; referente, a origem das maçãs — o assunto. A banca é só o lugar."
+    }
+  },
+  {
+    "id": "d08a",
+    "stage": "dossie-final",
+    "mechanic": "multiple-choice",
+    "skills": ["fl-h04"],
+    "rules": ["FL-01"],
+    "prompt": "Dossiê — Nesta situação, qual é o canal?",
+    "context": "O bispo escreve em português um aviso ao abade do mosteiro, e a mensageira Joana leva a carta selada até lá: “A feira de outono será adiada.”",
+    "data": {
+      "options": [
+        { "id": "carta", "text": "A carta selada, levada pela mensageira" },
+        { "id": "portugues", "text": "A língua portuguesa" },
+        { "id": "enunciado", "text": "O enunciado “A feira de outono será adiada.”" },
+        { "id": "adiamento", "text": "O adiamento da feira de outono" },
+        { "id": "abade", "text": "O abade do mosteiro" }
+      ],
+      "correct": "carta"
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "FL-01: o canal é o meio de contato — a carta selada, levada pela mensageira. A língua portuguesa é o código; o enunciado é a mensagem; o adiamento da feira é o referente; o abade é o receptor."
+    }
+  },
+  {
+    "id": "d08b",
+    "stage": "dossie-final",
+    "mechanic": "multiple-choice",
+    "skills": ["fl-h04"],
+    "rules": ["FL-01"],
+    "prompt": "Dossiê — Nesta situação, qual é o código?",
+    "context": "Pelo pombo-correio, a sentinela Duarte manda ao capitão um bilhete escrito em português: “Dois cavaleiros se aproximam pela estrada do norte.”",
+    "data": {
+      "options": [
+        { "id": "portugues", "text": "A língua portuguesa" },
+        { "id": "bilhete", "text": "O bilhete levado pelo pombo-correio" },
+        { "id": "enunciado", "text": "O enunciado “Dois cavaleiros se aproximam pela estrada do norte.”" },
+        { "id": "chegada", "text": "A chegada de dois cavaleiros pela estrada do norte" },
+        { "id": "capitao", "text": "O capitão" }
+      ],
+      "correct": "portugues"
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "FL-01: o código é o sistema de signos usado — a língua portuguesa. O bilhete levado pelo pombo é o canal; o enunciado é a mensagem; a chegada dos cavaleiros é o referente; o capitão é o receptor."
+    }
+  },
+  {
+    "id": "d09a",
+    "stage": "dossie-final",
+    "mechanic": "fill-blank",
+    "skills": ["fl-h02"],
+    "rules": ["FL-04", "FL-06"],
+    "prompt": "Dossiê — Complete com o nome da função. Nomes equivalentes valem; acentos não são cobrados aqui.",
+    "data": {
+      "template": "Quando a mensagem põe o foco no destinatário, procurando influenciar o que ele faz, a função predominante é a [[f1]]. Quando o foco está no próprio código, como ao explicar o sentido de uma palavra, a função é a [[f2]].",
+      "blanks": [
+        { "id": "f1", "label": "Função com foco no destinatário", "accepted": ["conativa", "apelativa", "função conativa", "função apelativa"], "normalization": { "ignoreAccents": true }, "maxLength": 30 },
+        { "id": "f2", "label": "Função com foco no código", "accepted": ["metalinguística", "função metalinguística"], "normalization": { "ignoreAccents": true }, "maxLength": 30 }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Foco no destinatário: função conativa, também chamada apelativa (FL-04).\nFoco no código: função metalinguística (FL-06)."
+    }
+  },
+  {
+    "id": "d09b",
+    "stage": "dossie-final",
+    "mechanic": "fill-blank",
+    "skills": ["fl-h02"],
+    "rules": ["FL-03", "FL-05"],
+    "prompt": "Dossiê — Complete com o nome da função. Nomes equivalentes valem; acentos não são cobrados aqui.",
+    "data": {
+      "template": "Quando o foco está no emissor, em seus sentimentos e avaliações, a função predominante é a [[f1]]. Quando o foco está no canal, para abrir, testar ou manter o contato, a função é a [[f2]].",
+      "blanks": [
+        { "id": "f1", "label": "Função com foco no emissor", "accepted": ["emotiva", "expressiva", "função emotiva", "função expressiva"], "normalization": { "ignoreAccents": true }, "maxLength": 30 },
+        { "id": "f2", "label": "Função com foco no canal", "accepted": ["fática", "função fática"], "normalization": { "ignoreAccents": true }, "maxLength": 30 }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Foco no emissor: função emotiva, também chamada expressiva (FL-03).\nFoco no canal ou contato: função fática (FL-05)."
+    }
+  },
+  {
+    "id": "d10a",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["fl-h03"],
+    "rules": ["FL-02", "FL-03", "FL-04", "FL-07"],
+    "prompt": "Dossiê — Classifique cada mensagem pela função predominante.",
+    "data": {
+      "categories": [
+        { "id": "referencial", "text": "Referencial" },
+        { "id": "emotiva", "text": "Emotiva" },
+        { "id": "conativa", "text": "Conativa" },
+        { "id": "fatica", "text": "Fática" },
+        { "id": "metalinguistica", "text": "Metalinguística" },
+        { "id": "poetica", "text": "Poética" }
+      ],
+      "items": [
+        { "id": "a", "text": "Boletim da guarda: “O portão norte foi reaberto às sete horas.”", "accepted": ["referencial"] },
+        { "id": "b", "text": "Pregoeiro, em campanha contra o fechamento: “Defendam o arquivo: assinem o abaixo-assinado na Câmara!”", "accepted": ["conativa"] },
+        { "id": "c", "text": "Carta de Brites à irmã: “Que alegria! Enfim recebi notícias suas.”", "accepted": ["emotiva"] },
+        { "id": "d", "text": "Cantiga criada para brincar com os sons: “Corre a roda, rola a pedra, range o rio na ribeira.”", "accepted": ["poetica"] }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Referencial (FL-02): o boletim informa um fato.\nConativa (FL-04): “Defendam… assinem” busca a ação dos moradores.\nEmotiva (FL-03): “Que alegria!” expressa o sentimento de Brites.\nPoética (FL-07): a cantiga repete sons (“corre, rola, range, rio, ribeira”)."
+    }
+  },
+  {
+    "id": "d10b",
+    "stage": "dossie-final",
+    "mechanic": "classification",
+    "skills": ["fl-h03"],
+    "rules": ["FL-02", "FL-04", "FL-05", "FL-06"],
+    "prompt": "Dossiê — Classifique cada mensagem pela função predominante.",
+    "data": {
+      "categories": [
+        { "id": "referencial", "text": "Referencial" },
+        { "id": "emotiva", "text": "Emotiva" },
+        { "id": "conativa", "text": "Conativa" },
+        { "id": "fatica", "text": "Fática" },
+        { "id": "metalinguistica", "text": "Metalinguística" },
+        { "id": "poetica", "text": "Poética" }
+      ],
+      "items": [
+        { "id": "a", "text": "Mestre-escola, aos alunos: “A palavra ‘ponte’ é um substantivo feminino.”", "accepted": ["metalinguistica"] },
+        { "id": "b", "text": "Sentinela, antes de dar o aviso: “Ó da torre leste! Está me ouvindo?”", "accepted": ["fatica"] },
+        { "id": "c", "text": "Relatório do arquivo: “Em outubro, foram consertados nove códices.”", "accepted": ["referencial"] },
+        { "id": "d", "text": "Aviso na porta da sala de leitura: “Não coma nem beba perto dos códices.”", "accepted": ["conativa"] }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Metalinguística (FL-06): a frase fala da palavra “ponte”.\nFática (FL-05): o chamado e a pergunta testam o contato antes do aviso.\nReferencial (FL-02): o relatório informa um dado.\nConativa (FL-04): o aviso orienta a conduta de quem lê."
+    }
+  },
+  {
+    "id": "d11a",
+    "stage": "dossie-final",
+    "mechanic": "marcar-evidencias",
+    "skills": ["fl-h05"],
+    "rules": ["FL-04", "FL-08", "FL-02", "FL-03"],
+    "prompt": "Dossiê — Bilhete de Gaspar ao capitão da guarda. A função predominante é a conativa. Marque os dois trechos que mais evidenciam o foco no destinatário.",
+    "data": {
+      "segments": [
+        { "id": "s1", "text": "Capitão," },
+        { "id": "s2", "text": "o arquivista não é visto desde a noite da tempestade." },
+        { "id": "s3", "text": "Lamento profundamente o desaparecimento dele." },
+        { "id": "s4", "text": "Mande seus homens arrombarem a porta do arquivo reservado ainda hoje." },
+        { "id": "s5", "text": "Não espere a decisão do Conselho." },
+        { "id": "s6", "text": "G. V." }
+      ],
+      "targets": ["s4", "s5"],
+      "acceptable": ["s1"],
+      "maxSelect": 3
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Conativa predominante (FL-04, FL-08): “Mande seus homens arrombarem a porta…” e “Não espere a decisão do Conselho” dirigem a ação do capitão. “O arquivista não é visto desde a noite da tempestade” informa (FL-02) e “Lamento profundamente…” expressa sentimento (FL-03): funções secundárias. O vocativo “Capitão” é indício conativo fraco: marcá-lo não tira ponto."
+    }
+  },
+  {
+    "id": "d11b",
+    "stage": "dossie-final",
+    "mechanic": "marcar-evidencias",
+    "skills": ["fl-h05"],
+    "rules": ["FL-03", "FL-08", "FL-02"],
+    "prompt": "Dossiê — Página do diário de Anselmo. A função predominante é a emotiva. Marque os dois trechos que mais evidenciam o foco no emissor.",
+    "data": {
+      "segments": [
+        { "id": "s1", "text": "Domingo." },
+        { "id": "s2", "text": "O Conselho se reúne na sexta-feira." },
+        { "id": "s3", "text": "Como me dói ver Valmira enganada!" },
+        { "id": "s4", "text": "Guardei o foral na terceira estante." },
+        { "id": "s5", "text": "Sinto um medo que não consigo explicar." },
+        { "id": "s6", "text": "Brites virá amanhã cedo." }
+      ],
+      "targets": ["s3", "s5"],
+      "maxSelect": 3
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Emotiva predominante (FL-03, FL-08): “Como me dói ver Valmira enganada!” e “Sinto um medo que não consigo explicar” expressam sentimentos de Anselmo. A reunião do Conselho, o lugar do foral e a visita de Brites são informações (FL-02), funções secundárias."
+    }
+  },
+  {
+    "id": "d12a",
+    "stage": "dossie-final",
+    "mechanic": "ficha",
+    "skills": ["fl-h06", "tt-h01"],
+    "rules": ["FL-09", "TT-01", "TT-06", "TT-08", "FL-04"],
+    "prompt": "Dossiê — Preencha a ficha do documento: gênero, tipo predominante e função predominante.",
+    "data": {
+      "fields": [
+        {
+          "id": "genero",
+          "label": "Gênero",
+          "options": [
+            { "id": "manual", "text": "Manual" },
+            { "id": "verbete", "text": "Verbete" },
+            { "id": "noticia", "text": "Notícia" },
+            { "id": "receita", "text": "Receita culinária" },
+            { "id": "artigo", "text": "Artigo de opinião" },
+            { "id": "conto", "text": "Conto" }
+          ]
+        },
+        {
+          "id": "tipo",
+          "label": "Tipo",
+          "options": [
+            { "id": "narrativo", "text": "Narrativo" },
+            { "id": "descritivo", "text": "Descritivo" },
+            { "id": "expositivo", "text": "Expositivo" },
+            { "id": "argumentativo", "text": "Argumentativo" },
+            { "id": "injuntivo", "text": "Injuntivo" }
+          ]
+        },
+        {
+          "id": "funcao",
+          "label": "Função",
+          "options": [
+            { "id": "referencial", "text": "Referencial" },
+            { "id": "emotiva", "text": "Emotiva" },
+            { "id": "conativa", "text": "Conativa" },
+            { "id": "fatica", "text": "Fática" },
+            { "id": "metalinguistica", "text": "Metalinguística" },
+            { "id": "poetica", "text": "Poética" }
+          ]
+        }
+      ],
+      "rows": [
+        { "id": "doc", "text": "Manual do relojoeiro da torre, entregue aos aprendizes: “Gire a manivela três vezes, solte o contrapeso devagar e confira o ponteiro.”", "cells": { "genero": ["manual"], "tipo": ["injuntivo"], "funcao": ["conativa"] } }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Gênero manual (TT-08): ensina um procedimento aos aprendizes. Tipo injuntivo (TT-06): “Gire… solte… confira”. Função conativa (FL-04): orienta a ação do destinatário. FL-09: tipo e função são eixos distintos que, aqui, coincidem na mesma frase, como em F15."
+    }
+  },
+  {
+    "id": "d12b",
+    "stage": "dossie-final",
+    "mechanic": "ficha",
+    "skills": ["fl-h06", "tt-h01"],
+    "rules": ["FL-09", "TT-01", "TT-04", "TT-08", "FL-06"],
+    "prompt": "Dossiê — Preencha a ficha do documento: gênero, tipo predominante e função predominante.",
+    "data": {
+      "fields": [
+        {
+          "id": "genero",
+          "label": "Gênero",
+          "options": [
+            { "id": "manual", "text": "Manual" },
+            { "id": "verbete", "text": "Verbete" },
+            { "id": "noticia", "text": "Notícia" },
+            { "id": "receita", "text": "Receita culinária" },
+            { "id": "artigo", "text": "Artigo de opinião" },
+            { "id": "conto", "text": "Conto" }
+          ]
+        },
+        {
+          "id": "tipo",
+          "label": "Tipo",
+          "options": [
+            { "id": "narrativo", "text": "Narrativo" },
+            { "id": "descritivo", "text": "Descritivo" },
+            { "id": "expositivo", "text": "Expositivo" },
+            { "id": "argumentativo", "text": "Argumentativo" },
+            { "id": "injuntivo", "text": "Injuntivo" }
+          ]
+        },
+        {
+          "id": "funcao",
+          "label": "Função",
+          "options": [
+            { "id": "referencial", "text": "Referencial" },
+            { "id": "emotiva", "text": "Emotiva" },
+            { "id": "conativa", "text": "Conativa" },
+            { "id": "fatica", "text": "Fática" },
+            { "id": "metalinguistica", "text": "Metalinguística" },
+            { "id": "poetica", "text": "Poética" }
+          ]
+        }
+      ],
+      "rows": [
+        { "id": "doc", "text": "Dicionário do arquivo: “Sinete: substantivo masculino; pequeno carimbo usado para imprimir um selo no lacre.”", "cells": { "genero": ["verbete"], "tipo": ["expositivo"], "funcao": ["metalinguistica"] } }
+      ]
+    },
+    "feedback": {
+      "correct": "Correto.",
+      "partial": "Parcialmente correto.",
+      "incorrect": "Incorreto.",
+      "explanation": "Gênero verbete (TT-08): apresenta informação sobre um termo. Tipo expositivo (TT-04): define. Função metalinguística (FL-06): a linguagem explica uma palavra do próprio código, como em F09. FL-09: um texto expositivo não é, por isso, referencial — tipo e função são eixos distintos."
+    }
+  }
+]

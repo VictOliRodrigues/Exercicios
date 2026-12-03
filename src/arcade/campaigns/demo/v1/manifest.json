@@ -1,0 +1,42 @@
+{
+  "id": "demo",
+  "version": 1,
+  "title": "Laboratório Arcade",
+  "description": "Demonstração técnica do Arcade, com runas e cristais inventados. Exercita as cinco mecânicas, uma ação própria (abrir a porta), retomada e conclusão. Não conta no seu progresso de estudo.",
+  "subject": "Demonstração",
+  "topics": ["demonstração técnica"],
+  "status": "demo",
+  "sources": [],
+  "skills": [
+    { "id": "demo.runas", "title": "Leitura de runas" },
+    { "id": "demo.cristais", "title": "Temperatura dos cristais" },
+    { "id": "demo.sequencia", "title": "Sequência de ativação" },
+    { "id": "demo.registro", "title": "Registro do laboratório" }
+  ],
+  "stages": [
+    {
+      "id": "introducao",
+      "title": "Introdução",
+      "description": "Aprenda a ler as runas do manual.",
+      "mechanics": ["multiple-choice"]
+    },
+    {
+      "id": "laboratorio",
+      "title": "Laboratório",
+      "description": "Classifique, associe, ordene e registre. Cada desafio resolvido acende um selo da porta.",
+      "mechanics": ["classification", "matching", "ordering", "fill-blank"],
+      "prerequisites": ["introducao"]
+    },
+    {
+      "id": "saida",
+      "title": "Saída",
+      "description": "Com os quatro selos acesos, abra a porta do laboratório.",
+      "actions": ["open-door"],
+      "prerequisites": ["laboratorio"]
+    }
+  ],
+  "assets": {
+    "scripts": ["demo.js"],
+    "styles": ["demo.css"]
+  }
+}

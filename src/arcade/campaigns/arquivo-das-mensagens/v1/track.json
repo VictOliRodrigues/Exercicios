@@ -1,0 +1,74 @@
+{
+  "phases": [
+    {
+      "stage": "arquivo-desordenado",
+      "lock": "Cadeado das estantes",
+      "objective": "Pôr em ordem as folhas da sala de leitura: reconhecer como cada trecho se organiza e a que documento pertence.",
+      "steps": [
+        { "lesson": "l1-tipos" },
+        { "challenge": "p1-tipos", "mode": "guiada" },
+        { "challenge": "p1-tipo-genero", "mode": "guiada" },
+        { "lesson": "l2-vizinhos" },
+        { "challenge": "p1-contrastes", "mode": "autonoma" },
+        { "lesson": "l3-predominancia" },
+        { "challenge": "p1-recompor", "mode": "guiada" },
+        { "challenge": "p1-predominancia", "mode": "autonoma" },
+        { "challenge": "p1-generos", "mode": "autonoma" }
+      ],
+      "review": { "pool": ["r1-tipos", "r1-contrastes", "r1-genero", "r1-predominancia"], "max": 3 }
+    },
+    {
+      "stage": "rede-de-mensageiros",
+      "lock": "Cadeado das mensagens",
+      "objective": "Descobrir quem falou com quem, por qual meio e com que intenção, nas mensagens trocadas antes do sumiço.",
+      "steps": [
+        { "lesson": "l4-elementos" },
+        { "challenge": "p2-elementos", "mode": "guiada" },
+        { "challenge": "p2-elementos-conversa", "mode": "autonoma" },
+        { "lesson": "l5-funcoes" },
+        { "challenge": "p2-funcao-elemento", "mode": "guiada" },
+        { "challenge": "p2-funcoes", "mode": "guiada" },
+        { "lesson": "l6-predominancia" },
+        { "challenge": "p2-contraste", "mode": "autonoma" },
+        { "challenge": "p2-evidencias", "mode": "autonoma" },
+        { "challenge": "p2-nomear", "mode": "autonoma" },
+        { "challenge": "p2-eixos", "mode": "autonoma" }
+      ],
+      "review": { "pool": ["r2-elementos", "r2-funcoes", "r2-coexistencia", "r2-eixos"], "max": 3 }
+    },
+    {
+      "stage": "dossie-final",
+      "lock": "Lacre do arquivo reservado",
+      "objective": "Montar o dossiê que prova o que aconteceu e convencer o Conselho a lacrá-lo antes da votação.",
+      "steps": [
+        { "lesson": "l7-tese" },
+        { "challenge": "p3-tese-brites", "mode": "guiada" },
+        { "challenge": "p3-tese-gaspar", "mode": "autonoma" },
+        { "lesson": "l8-fichas" },
+        { "challenge": "p3-fichas", "mode": "guiada" },
+        { "challenge": "p3-cruzar", "mode": "autonoma" },
+        { "challenge": "p3-justificar", "mode": "autonoma" }
+      ],
+      "review": { "pool": ["r3-tese", "r3-fichas"], "max": 2 },
+      "final": {
+        "briefing": "l9-dossie",
+        "threshold": 0.9,
+        "slots": [
+          { "id": "dossie-01", "title": "Classificar sequências tipológicas", "variants": ["d01a", "d01b"] },
+          { "id": "dossie-02", "title": "Separar tipos vizinhos", "variants": ["d02a", "d02b"] },
+          { "id": "dossie-03", "title": "Distinguir gênero de tipo", "variants": ["d03a", "d03b"] },
+          { "id": "dossie-04", "title": "Predominância e sequência secundária", "variants": ["d04a", "d04b"] },
+          { "id": "dossie-05", "title": "Tese e argumento", "variants": ["d05a", "d05b"] },
+          { "id": "dossie-06", "title": "Gênero e finalidade social", "variants": ["d06a", "d06b"] },
+          { "id": "dossie-07", "title": "Os seis elementos da comunicação", "variants": ["d07a", "d07b"] },
+          { "id": "dossie-08", "title": "Código, canal, mensagem e referente", "variants": ["d08a", "d08b"] },
+          { "id": "dossie-09", "title": "Função e elemento em foco", "variants": ["d09a", "d09b"] },
+          { "id": "dossie-10", "title": "Função predominante", "variants": ["d10a", "d10b"] },
+          { "id": "dossie-11", "title": "Evidências da função predominante", "variants": ["d11a", "d11b"] },
+          { "id": "dossie-12", "title": "Gênero, tipo e função de um documento", "variants": ["d12a", "d12b"] }
+        ]
+      }
+    }
+  ],
+  "epilogue": "O Conselho aprova o dossiê, e o lacre do arquivo reservado se rompe. Lá dentro, entre o foral da cidade e o livro de terras, está Mestre Anselmo — cansado, mas a salvo. \"Escondi os documentos e embaralhei as pistas\", ele explica. \"Quem lesse só as palavras se perderia; quem lesse a finalidade de cada mensagem chegaria até aqui.\" Com o livro de terras e a ata em mãos, a Câmara rejeita o fechamento do arquivo, e as terras junto à ponte continuam com as 312 famílias de Valmira."
+}

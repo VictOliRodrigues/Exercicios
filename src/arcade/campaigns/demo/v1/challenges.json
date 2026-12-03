@@ -1,0 +1,174 @@
+[
+  {
+    "id": "runa-abrir",
+    "stage": "introducao",
+    "mechanic": "multiple-choice",
+    "skills": ["demo.runas"],
+    "prompt": "Segundo o manual do laboratório, qual runa significa \"abrir\"?",
+    "data": {
+      "options": [
+        { "id": "losango", "text": "◆ (losango)" },
+        { "id": "circulo", "text": "● (círculo)" },
+        { "id": "triangulo", "text": "▲ (triângulo)" },
+        { "id": "quadrado", "text": "■ (quadrado)" }
+      ],
+      "correct": "losango"
+    },
+    "feedback": {
+      "correct": "Isso! O losango é a runa de abrir.",
+      "incorrect": "Não é essa. Confira a tabela de runas no manual e tente de novo.",
+      "explanation": "No manual, ◆ = abrir, ● = fechar, ▲ = acender, ■ = guardar e ✦ = chamar."
+    }
+  },
+  {
+    "id": "runa-estrela",
+    "stage": "introducao",
+    "mechanic": "multiple-choice",
+    "skills": ["demo.runas"],
+    "prompt": "O que significa a runa ✦ (estrela)?",
+    "data": {
+      "options": [
+        { "id": "abrir", "text": "Abrir" },
+        { "id": "fechar", "text": "Fechar" },
+        { "id": "acender", "text": "Acender" },
+        { "id": "guardar", "text": "Guardar" },
+        { "id": "chamar", "text": "Chamar" }
+      ],
+      "correct": "chamar"
+    },
+    "feedback": {
+      "correct": "Correto: a estrela chama o guardião.",
+      "incorrect": "Ainda não. Releia a última linha da tabela de runas.",
+      "explanation": "A estrela ✦ é a única runa de \"chamar\" no manual; as outras quatro abrem, fecham, acendem e guardam."
+    }
+  },
+  {
+    "id": "cristais",
+    "stage": "laboratorio",
+    "mechanic": "classification",
+    "skills": ["demo.cristais"],
+    "prompt": "Classifique cada cristal pela temperatura, conforme o manual.",
+    "context": "Manual: âmbar e coral são quentes; ciano e violeta são frios; cinza é neutro.",
+    "data": {
+      "categories": [
+        { "id": "quente", "text": "Quente" },
+        { "id": "frio", "text": "Frio" },
+        { "id": "neutro", "text": "Neutro" }
+      ],
+      "items": [
+        { "id": "ambar", "text": "Cristal âmbar", "accepted": ["quente"] },
+        { "id": "ciano", "text": "Cristal ciano", "accepted": ["frio"] },
+        { "id": "coral", "text": "Cristal coral", "accepted": ["quente"] },
+        { "id": "violeta", "text": "Cristal violeta", "accepted": ["frio"] },
+        { "id": "cinza", "text": "Cristal cinza", "accepted": ["neutro"] }
+      ],
+      "scoring": "partial"
+    },
+    "feedback": {
+      "correct": "Todos os cristais estão no lugar certo.",
+      "partial": "Alguns cristais estão certos. Veja quais ficaram marcados como errados e tente de novo.",
+      "incorrect": "Nenhum cristal ficou certo. Releia a regra de temperatura acima.",
+      "explanation": "Âmbar e coral são quentes; ciano e violeta, frios; cinza é o único neutro."
+    }
+  },
+  {
+    "id": "pares-runas",
+    "stage": "laboratorio",
+    "mechanic": "matching",
+    "skills": ["demo.runas"],
+    "prompt": "Associe cada runa à sua ação. Uma das ações sobra.",
+    "data": {
+      "left": [
+        { "id": "losango", "text": "◆" },
+        { "id": "circulo", "text": "●" },
+        { "id": "triangulo", "text": "▲" },
+        { "id": "quadrado", "text": "■" }
+      ],
+      "right": [
+        { "id": "abrir", "text": "Abrir" },
+        { "id": "fechar", "text": "Fechar" },
+        { "id": "acender", "text": "Acender" },
+        { "id": "guardar", "text": "Guardar" },
+        { "id": "chamar", "text": "Chamar" }
+      ],
+      "accepted": {
+        "losango": ["abrir"],
+        "circulo": ["fechar"],
+        "triangulo": ["acender"],
+        "quadrado": ["guardar"]
+      },
+      "allowReuse": false,
+      "scoring": "partial"
+    },
+    "feedback": {
+      "correct": "Os quatro pares estão certos.",
+      "partial": "Parte dos pares está certa. Confira os marcados como errados.",
+      "incorrect": "Nenhum par ficou certo. A tabela de runas está no manual.",
+      "explanation": "◆ abre, ● fecha, ▲ acende e ■ guarda. \"Chamar\" é da estrela, que não está na lista."
+    }
+  },
+  {
+    "id": "sequencia",
+    "stage": "laboratorio",
+    "mechanic": "ordering",
+    "skills": ["demo.sequencia"],
+    "prompt": "Ordene os cristais na sequência de ativação: do menor para o maior número de facetas. Use os botões Subir e Descer.",
+    "context": "Dois cristais têm 4 facetas: entre eles, qualquer ordem vale.",
+    "data": {
+      "items": [
+        { "id": "prisma", "text": "Prisma de 2 facetas" },
+        { "id": "lasca-ambar", "text": "Lasca âmbar de 4 facetas" },
+        { "id": "lasca-ciano", "text": "Lasca ciano de 4 facetas" },
+        { "id": "gema", "text": "Gema de 6 facetas" }
+      ],
+      "sequences": [
+        ["prisma", "lasca-ambar", "lasca-ciano", "gema"],
+        ["prisma", "lasca-ciano", "lasca-ambar", "gema"]
+      ],
+      "scoring": "all-or-nothing"
+    },
+    "feedback": {
+      "correct": "Sequência correta: os cristais acenderam um a um.",
+      "incorrect": "A sequência não acendeu. Conte as facetas de novo.",
+      "explanation": "A ordem é 2, 4, 4, 6 facetas. As duas lascas de 4 facetas podem vir em qualquer ordem entre si."
+    }
+  },
+  {
+    "id": "registro",
+    "stage": "laboratorio",
+    "mechanic": "fill-blank",
+    "skills": ["demo.registro", "demo.runas"],
+    "prompt": "Complete o registro do laboratório.",
+    "context": "Dica do manual: o guardião da porta se chama Ômega, com acento no Ô.",
+    "data": {
+      "template": "A runa ▲ serve para [[acao]]. O cristal coral é [[temperatura]]. O guardião da porta se chama [[guardiao]].",
+      "blanks": [
+        {
+          "id": "acao",
+          "label": "Ação da runa ▲",
+          "accepted": ["acender", "acende"],
+          "normalization": { "caseSensitive": false, "ignoreAccents": false, "ignorePunctuation": true }
+        },
+        {
+          "id": "temperatura",
+          "label": "Temperatura do cristal coral",
+          "accepted": ["quente"],
+          "normalization": { "caseSensitive": false, "ignoreAccents": false, "ignorePunctuation": true }
+        },
+        {
+          "id": "guardiao",
+          "label": "Nome do guardião",
+          "accepted": ["Ômega"],
+          "normalization": { "caseSensitive": false, "ignoreAccents": false, "ignorePunctuation": true }
+        }
+      ],
+      "scoring": "partial"
+    },
+    "feedback": {
+      "correct": "Registro completo e correto.",
+      "partial": "Parte do registro está certa. Atenção: o nome do guardião precisa do acento.",
+      "incorrect": "O registro não confere. Releia o manual e a dica acima.",
+      "explanation": "▲ = acender (\"acende\" também vale), o coral é quente e o guardião é Ômega: aqui o acento conta, então \"Omega\" não vale."
+    }
+  }
+]

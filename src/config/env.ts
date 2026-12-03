@@ -34,6 +34,10 @@ export const envSchema = z.object({
   LOGIN_MAX_FAILS: z.coerce.number().int().positive().default(5),
   LOGIN_LOCK_MINUTES: z.coerce.number().int().positive().default(15),
   FORGOT_MAX_PER_HOUR: z.coerce.number().int().positive().default(5),
+  /** Mostra a campanha de demonstração do Arcade. */
+  ARCADE_DEMO: booleanString.default(true),
+  /** Deixa jogar campanhas em rascunho (status "draft"). Ignorado em produção. */
+  ARCADE_DRAFTS: booleanString.default(false),
 });
 
 export type Env = z.infer<typeof envSchema>;

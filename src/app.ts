@@ -4,6 +4,9 @@ import { sql } from 'drizzle-orm';
 import express, { type ErrorRequestHandler } from 'express';
 import session from 'express-session';
 import helmet from 'helmet';
+import { arcadeRoutes } from './arcade/arcade.routes.js';
+import { campaignDefinitions } from './arcade/campaigns/index.js';
+import { createRegistry, logRegistry, type CampaignRegistry } from './arcade/core/registry.js';
 import { isCookieSecure, type Env } from './config/env.js';
 import type { CryptoService } from './crypto/index.js';
 import type { FileStore } from './crypto/file-store.js';
@@ -27,12 +30,26 @@ export interface AppDeps {
   crypto: CryptoService;
   fileStore: FileStore;
   sessionStore: session.Store;
+  /** Registro de campanhas do Arcade. Sem ele, é montado a partir do código e do .env. */
+  arcade?: CampaignRegistry;
 }
 
 export function createApp(deps: AppDeps) {
   const { env, db, crypto } = deps;
   const production = env.NODE_ENV === 'production';
   const app = express();
+  const publicDir = path.join(import.meta.dirname, 'public');
+
+  // Campanhas do Arcade: validadas aqui, na subida. Versões inválidas ficam fora e vão para o log.
+  let arcade = deps.arcade;
+  if (!arcade) {
+    arcade = createRegistry(campaignDefinitions, {
+      enableDemo: env.ARCADE_DEMO,
+      allowDrafts: env.ARCADE_DRAFTS && !production,
+      publicDir,
+    });
+    if (env.NODE_ENV !== 'test') logRegistry(arcade);
+  }
 
   app.set('trust proxy', env.TRUST_PROXY);
   app.disable('x-powered-by');
@@ -57,8 +74,10 @@ export function createApp(deps: AppDeps) {
     }),
   );
   app.use(
-    express.static(path.join(import.meta.dirname, 'public'), {
+    express.static(publicDir, {
       index: false,
+      // Sem redirecionar pastas: /arcade é uma rota, não a pasta public/arcade.
+      redirect: false,
       maxAge: production ? '1h' : 0,
     }),
   );
@@ -112,12 +131,22 @@ export function createApp(deps: AppDeps) {
   app.use(bankRoutes(deps));
   app.use(folderRoutes(deps));
   app.use(attemptRoutes(deps));
+  app.use(arcadeRoutes({ ...deps, arcade }));
   app.use('/admin', adminUsersRoutes(deps));
   app.use('/admin', adminGroupsRoutes(deps));
 
   app.use(renderNotFound);
 
-  const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+  const errorHandler: ErrorRequestHandler = (error, req, res, _next) => {
+    // A API do Arcade fala JSON: o navegador mostra o aviso em vez de receber uma página.
+    const json = req.path.startsWith('/api/arcade/');
+    if (error?.code === CSRF_ERROR_CODE && json) {
+      return res.status(403).json({
+        ok: false,
+        codigo: 'sessao_expirada',
+        erro: 'Sua sessão expirou. Recarregue a página e entre de novo.',
+      });
+    }
     if (error?.code === CSRF_ERROR_CODE) {
       return res.status(403).render('errors/sessao-expirada', { title: 'Sessão expirada' });
     }
@@ -126,6 +155,9 @@ export function createApp(deps: AppDeps) {
     console.error(`[erro ${reference}]`, error);
     if (res.headersSent) return;
     const status = error?.status >= 400 && error?.status < 500 ? error.status : 500;
+    if (json) {
+      return res.status(status).json({ ok: false, erro: 'Algo deu errado.', referencia: reference });
+    }
     res.status(status).render('errors/500', { title: 'Algo deu errado', reference, status });
   };
   app.use(errorHandler);

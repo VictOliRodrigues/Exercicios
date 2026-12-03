@@ -1,0 +1,152 @@
+/* Campanha demo v1: aparência própria do laboratório. Tudo preso a .arcade-campaign-demo. */
+.arcade-campaign-demo {
+  --demo-glow: #7c5cff;
+  --demo-panel: #f4f1ff;
+  --demo-panel-border: #d6ccff;
+  --demo-ink: #2a1f5c;
+  --demo-lit: #c98a00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .arcade-campaign-demo {
+    --demo-panel: #1e1838;
+    --demo-panel-border: #3b3170;
+    --demo-ink: #e4ddff;
+    --demo-lit: #ffcf5c;
+  }
+}
+
+:root[data-theme='dark'] .arcade-campaign-demo {
+  --demo-panel: #1e1838;
+  --demo-panel-border: #3b3170;
+  --demo-ink: #e4ddff;
+  --demo-lit: #ffcf5c;
+}
+
+.demo-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1rem;
+}
+
+.demo-manual,
+.demo-door {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--demo-panel-border);
+  border-radius: var(--radius);
+  background: var(--demo-panel);
+  color: var(--demo-ink);
+}
+
+.demo-manual h2,
+.demo-door h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.demo-note {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  opacity: 0.8;
+}
+
+.demo-runes {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.demo-runes th,
+.demo-runes td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--demo-panel-border);
+  text-align: left;
+}
+
+.demo-rune {
+  font-size: 1.25rem;
+  color: var(--demo-glow);
+}
+
+.demo-rules {
+  margin: 0.75rem 0 0;
+  padding-left: 1.125rem;
+  font-size: 0.875rem;
+}
+
+.demo-door {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.demo-door-frame {
+  display: grid;
+  place-items: center;
+  height: 5.5rem;
+  border: 3px double var(--demo-panel-border);
+  border-radius: 2.75rem 2.75rem 6px 6px;
+  font-size: 2.5rem;
+}
+
+.demo-door.is-ready .demo-door-frame {
+  border-color: var(--demo-glow);
+  box-shadow: 0 0 18px rgba(124, 92, 255, 0.45);
+}
+
+.demo-door.is-open .demo-door-frame {
+  border-color: var(--demo-lit);
+}
+
+.demo-door-state,
+.demo-seals {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.demo-seal {
+  margin-left: 0.125rem;
+  font-size: 1rem;
+}
+
+.demo-seal.is-lit {
+  color: var(--demo-lit);
+}
+
+.demo-rune-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.demo-rune-button {
+  min-width: 4rem;
+  min-height: 4rem;
+  font-size: 1.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-door.is-opening .demo-door-frame {
+    animation: demo-open 0.8s ease-out;
+  }
+
+  @keyframes demo-open {
+    from {
+      transform: scale(0.9);
+      box-shadow: 0 0 0 rgba(255, 207, 92, 0);
+    }
+
+    to {
+      transform: scale(1);
+      box-shadow: 0 0 28px rgba(255, 207, 92, 0.7);
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .demo-scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

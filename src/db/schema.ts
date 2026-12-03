@@ -220,3 +220,155 @@ export const attemptQuestions = mysqlTable(
 );
 
 export type UserRow = typeof users.$inferSelect;
+
+// ===== Arcade =====
+// Tabelas próprias do Arcade, separadas das tentativas de simulado. Ficam criptografados o estado
+// da partida (state_enc), as respostas (answer_enc) e o retorno guardado para repetição idempotente
+// (result_enc), porque podem conter texto digitado. IDs de campanha, fase, desafio e habilidade,
+// contadores, pontos, XP e datas ficam em claro: são metadados do código, sem dado pessoal.
+// is_demo separa a campanha de demonstração das métricas de estudo.
+
+const arcadeId = (name: string) => varchar(name, { length: 64 });
+
+/** XP de cada usuário, criado no primeiro uso. O nível é derivado do XP (progression.ts). */
+export const arcadeProfiles = mysqlTable('arcade_profiles', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id),
+  xp: int('xp').notNull().default(0),
+  /** XP da demonstração: fica à parte e não conta no nível. */
+  demoXp: int('demo_xp').notNull().default(0),
+  createdAt: datetime('created_at').notNull(),
+  updatedAt: datetime('updated_at').notNull(),
+});
+
+/** Partidas. Cada uma fica presa à versão da campanha em que começou. */
+export const arcadeSessions = mysqlTable(
+  'arcade_sessions',
+  {
+    id: uuid('id').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id),
+    campaignId: arcadeId('campaign_id').notNull(),
+    campaignVersion: int('campaign_version').notNull(),
+    /** Título na época, para o histórico continuar legível se a versão sair do código. */
+    campaignTitle: varchar('campaign_title', { length: 200 }).notNull(),
+    isDemo: boolean('is_demo').notNull(),
+    status: mysqlEnum('status', ['in_progress', 'completed', 'abandoned']).notNull(),
+    stateEnc: mediumtext('state_enc').notNull(),
+    /** Sobe a cada ação aceita: o navegador manda a revisão que viu (controle de concorrência). */
+    revision: int('revision').notNull().default(0),
+    score: int('score').notNull().default(0),
+    maxScore: int('max_score').notNull(),
+    xpAwarded: int('xp_awarded').notNull().default(0),
+    startedAt: datetime('started_at', { fsp: 3 }).notNull(),
+    updatedAt: datetime('updated_at', { fsp: 3 }).notNull(),
+    finishedAt: datetime('finished_at', { fsp: 3 }),
+    durationSeconds: int('duration_seconds'),
+  },
+  (table) => [
+    index('arcade_sessions_user_status_idx').on(table.userId, table.status),
+    index('arcade_sessions_user_campaign_idx').on(table.userId, table.campaignId),
+  ],
+);
+
+/** Ações aceitas, por actionId: repetir o mesmo actionId devolve o resultado guardado. */
+export const arcadeActions = mysqlTable(
+  'arcade_actions',
+  {
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => arcadeSessions.id),
+    actionId: arcadeId('action_id').notNull(),
+    payloadHash: char('payload_hash', { length: 64 }).notNull(),
+    /** Revisão da partida depois da ação. */
+    revision: int('revision').notNull(),
+    resultEnc: text('result_enc').notNull(),
+    createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.sessionId, table.actionId] })],
+);
+
+/** Cada resposta avaliada (válida). Respostas recusadas na validação não entram aqui. */
+export const arcadeAttempts = mysqlTable(
+  'arcade_attempts',
+  {
+    id: uuid('id').primaryKey(),
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => arcadeSessions.id),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id),
+    campaignId: arcadeId('campaign_id').notNull(),
+    campaignVersion: int('campaign_version').notNull(),
+    isDemo: boolean('is_demo').notNull(),
+    stageId: arcadeId('stage_id').notNull(),
+    challengeId: arcadeId('challenge_id').notNull(),
+    mechanic: arcadeId('mechanic').notNull(),
+    skills: json('skills').$type<string[]>().notNull(),
+    /** 1 na primeira resposta ao desafio dentro da partida. */
+    attemptNumber: int('attempt_number').notNull(),
+    outcome: mysqlEnum('outcome', ['correct', 'partial', 'incorrect']).notNull(),
+    score: int('score').notNull(),
+    maxScore: int('max_score').notNull(),
+    answerEnc: text('answer_enc').notNull(),
+    actionId: arcadeId('action_id').notNull(),
+    createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+  },
+  (table) => [
+    index('arcade_attempts_session_idx').on(table.sessionId, table.challengeId),
+    index('arcade_attempts_user_campaign_idx').on(table.userId, table.campaignId, table.isDemo),
+  ],
+);
+
+/** XP concedido. A chave é única por usuário: cada recompensa sai uma vez só. */
+export const arcadeRewards = mysqlTable(
+  'arcade_rewards',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id),
+    rewardKey: varchar('reward_key', { length: 191 }).notNull(),
+    source: mysqlEnum('source', ['challenge', 'campaign']).notNull(),
+    campaignId: arcadeId('campaign_id').notNull(),
+    campaignVersion: int('campaign_version').notNull(),
+    sessionId: uuid('session_id')
+      .notNull()
+      .references(() => arcadeSessions.id),
+    isDemo: boolean('is_demo').notNull(),
+    xp: int('xp').notNull(),
+    createdAt: datetime('created_at', { fsp: 3 }).notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.rewardKey] }),
+    index('arcade_rewards_session_idx').on(table.sessionId),
+  ],
+);
+
+/** Fases concluídas por usuário e versão, com o melhor desempenho. */
+export const arcadeProgress = mysqlTable(
+  'arcade_progress',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id),
+    campaignId: arcadeId('campaign_id').notNull(),
+    campaignVersion: int('campaign_version').notNull(),
+    stageId: arcadeId('stage_id').notNull(),
+    isDemo: boolean('is_demo').notNull(),
+    completions: int('completions').notNull().default(0),
+    bestScore: int('best_score').notNull().default(0),
+    maxScore: int('max_score').notNull().default(0),
+    firstCompletedAt: datetime('first_completed_at', { fsp: 3 }).notNull(),
+    lastCompletedAt: datetime('last_completed_at', { fsp: 3 }).notNull(),
+  },
+  (table) => [
+    primaryKey({
+      columns: [table.userId, table.campaignId, table.campaignVersion, table.stageId],
+    }),
+  ],
+);
+
+export type ArcadeSessionRow = typeof arcadeSessions.$inferSelect;

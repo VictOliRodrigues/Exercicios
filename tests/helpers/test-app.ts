@@ -7,6 +7,7 @@ import session from 'express-session';
 import mysql from 'mysql2/promise';
 import type { Agent } from 'supertest';
 import { createApp } from '../../src/app.js';
+import type { CampaignRegistry } from '../../src/arcade/core/registry.js';
 import { parseEnv } from '../../src/config/env.js';
 import { createFileStore } from '../../src/crypto/file-store.js';
 import { createCryptoService } from '../../src/crypto/index.js';
@@ -14,6 +15,12 @@ import { createKeyring } from '../../src/crypto/keys.js';
 import { createDatabase, runMigrations, type Pool } from '../../src/db/client.js';
 
 const TABLES = [
+  'arcade_actions',
+  'arcade_attempts',
+  'arcade_rewards',
+  'arcade_progress',
+  'arcade_sessions',
+  'arcade_profiles',
   'attempt_questions',
   'attempt_banks',
   'attempts',
@@ -56,7 +63,10 @@ export async function resetTables(pool: Pool) {
   }
 }
 
-export async function buildTestApp(overrides: Record<string, string> = {}) {
+export async function buildTestApp(
+  overrides: Record<string, string> = {},
+  options: { arcade?: CampaignRegistry } = {},
+) {
   const url = testDatabaseUrl();
   await ensureDatabaseExists(url);
   const { db, pool } = createDatabase(url);
@@ -73,7 +83,14 @@ export async function buildTestApp(overrides: Record<string, string> = {}) {
   const crypto = createCryptoService(createKeyring(env.ENCRYPTION_KEY, env.ENCRYPTION_KEY_VERSION));
   const fileStore = createFileStore(env.STORAGE_PATH, crypto);
   await fileStore.ensureReady();
-  const app = createApp({ env, db, crypto, fileStore, sessionStore: new session.MemoryStore() });
+  const app = createApp({
+    env,
+    db,
+    crypto,
+    fileStore,
+    sessionStore: new session.MemoryStore(),
+    arcade: options.arcade,
+  });
 
   return { app, db, pool, crypto, env, close: () => pool.end() };
 }

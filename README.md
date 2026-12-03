@@ -1,6 +1,6 @@
 # Sabatina
 
-Sistema web para fazer simulados de múltipla escolha a partir de arquivos `.md`. O plano completo, com as regras e as decisões, está em [PLANO.md](PLANO.md).
+Sistema web para fazer simulados de múltipla escolha a partir de arquivos `.md`, com um módulo de jogos de estudo (o **Arcade**). O plano completo, com as regras e as decisões, está em [PLANO.md](PLANO.md); o que o sistema faz hoje, em [ESCOPO.md](ESCOPO.md); a especificação do Arcade, em [ARCADE.md](ARCADE.md).
 
 Stack: Node.js 24 + TypeScript, Express 5, EJS, MySQL 8.4 com Drizzle ORM.
 
@@ -45,7 +45,26 @@ Requisitos: Node.js 24 e Docker.
 | `npm run admin:reset-password` | gera uma senha temporária para o admin (roda sobre o build, no container) |
 | `npm run data:check` | confere se banco, volume e `ENCRYPTION_KEY` combinam, depois de restaurar um backup (roda sobre o build) |
 
-Os testes de integração usam o banco de `TEST_DATABASE_URL`, que precisa terminar em `_test` e é apagado entre um teste e outro.
+Os testes de integração usam o banco de `TEST_DATABASE_URL`, que precisa terminar em `_test` e é apagado entre um teste e outro. O teste da migration do Arcade cria e apaga um banco próprio, com o mesmo nome terminado em `_arcade_mig_test`, no mesmo servidor.
+
+No Windows, rode os testes com o diretório atual em `D:\...` (letra do drive maiúscula, como o PowerShell abre). Com `d:\` minúsculo, o Vitest falha em todos os arquivos antes de rodar ("failed to find the current suite").
+
+## Arcade
+
+Jogos de estudo em campanhas. Cada campanha é código versionado em `src/arcade/campaigns/<id>/v<versão>/`, criado pelo Claude Code a partir das fontes em [conteudos/](conteudos/README.md), e só existe no sistema depois de commit, build e deploy. O passo a passo para criar e versionar campanhas está no [CLAUDE.md](CLAUDE.md), seção "Campanhas do Arcade".
+
+Hoje há a campanha `demo`, fictícia, para testar o motor (o XP dela fica separado e não entra no nível nem nas estatísticas de estudo), e `arquivo-das-mensagens`, de Português, em **rascunho**.
+
+| Variável | Padrão | O que faz |
+|---|---|---|
+| `ARCADE_DEMO` | `true` | mostra a campanha de demonstração no catálogo |
+| `ARCADE_DRAFTS` | `false` | mostra campanhas com `status: "draft"`, para revisar jogando. **Ignorada em produção.** |
+
+Para testar a demonstração localmente: `npm run db:migrate` (cria as tabelas `arcade_*`), `npm run dev`, entre com um **usuário comum** (o admin não joga), abra **Arcade** no menu e inicie "Laboratório Arcade". O manual na própria cena traz as regras fictícias; o gabarito fica em [challenges.json](src/arcade/campaigns/demo/v1/challenges.json) e a estrutura da campanha em [README.md](src/arcade/campaigns/demo/v1/README.md).
+
+Para jogar o rascunho *O Arquivo das Mensagens*: ponha `ARCADE_DRAFTS=true` no `.env`, rode `npm run dev`, entre com um usuário comum e inicie a campanha no **Arcade**. A estrutura, as fontes, o mapa de desafios e as limitações estão no [README da campanha](src/arcade/campaigns/arquivo-das-mensagens/v1/README.md).
+
+No início, o servidor registra no log as campanhas carregadas e as recusadas por manifesto ou desafios inválidos. Uma campanha inválida não derruba o sistema: ela só não aparece.
 
 ## Testar a imagem Docker localmente
 
@@ -85,13 +104,15 @@ npm run typecheck && npm run lint && npm test
 
 O `npm audit` sem `--omit=dev` acusa o `esbuild` antigo que o `drizzle-kit` usa. Ele só roda na sua máquina, no `npm run db:generate`, e não vai para a imagem.
 
+Quando o deploy traz migration nova (como a `0004_arcade`, que cria as tabelas do Arcade), faça um backup manual do banco no Coolify antes. As migrations do projeto só criam tabelas e colunas, então voltar para a imagem anterior funciona: ela ignora as tabelas novas. Os dados do Arcade ficam guardados para quando a versão nova voltar.
+
 ## Backups
 
 São três coisas, e a chave fica **separada** das outras duas: um backup do banco sem a chave é inútil, e guardar a chave junto do backup anula a criptografia.
 
 | O quê | Como | Para quê |
 |---|---|---|
-| Banco MySQL | backups agendados do Coolify | todos os dados: usuários, grupos, questões, tentativas e relatórios |
+| Banco MySQL | backups agendados do Coolify | todos os dados: usuários, grupos, questões, tentativas, relatórios e o progresso no Arcade |
 | Volume `/app/storage` | cópia da pasta `banks/` (veja abaixo) | os arquivos `.md` originais, criptografados. O sistema funciona sem eles, porque as questões ficam no banco |
 | `ENCRYPTION_KEY` | gerenciador de senhas | sem ela, nada do banco nem do volume pode ser lido |
 
@@ -111,4 +132,4 @@ docker run --rm -v NOME_DO_VOLUME:/data:ro -v "$PWD":/backup debian:bookworm-sli
    ```sh
    npm run data:check
    ```
-   O comando decifra todos os campos do banco e todos os arquivos do volume e mostra só contagens. Se algo falhar, ele lista os ids e termina com erro: normalmente é a chave errada ou um volume de outra época.
+   O comando decifra todos os campos do banco (inclusive as partidas, respostas e ações do Arcade) e todos os arquivos do volume e mostra só contagens. Se algo falhar, ele lista os ids e termina com erro: normalmente é a chave errada ou um volume de outra época.

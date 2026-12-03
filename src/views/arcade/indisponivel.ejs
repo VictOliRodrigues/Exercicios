@@ -1,0 +1,14 @@
+<%- include('../partials/head', { layout: 'centered' }) %>
+<section class="error-page">
+  <h1 class="error-title">Versão indisponível</h1>
+  <p class="error-text">A versão de <strong><%= session.campaignTitle %></strong> em que esta partida começou não está mais disponível. O progresso e o histórico continuam guardados<% if (canStart) { %>, e você pode começar uma partida nova na versão atual<% } %>.</p>
+  <% if (canStart) { %>
+    <form method="post" action="/arcade/campanhas/<%= session.campaignId %>/iniciar" class="inline-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+      <input type="hidden" name="recomecar" value="1">
+      <button type="submit" class="button button-primary">Começar nova partida</button>
+    </form>
+  <% } %>
+  <a class="button button-secondary" href="/arcade">Voltar ao Arcade</a>
+</section>
+<%- include('../partials/foot') %>

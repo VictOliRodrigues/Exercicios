@@ -1,0 +1,269 @@
+[
+  {
+    "id": "l1-tipos",
+    "stage": "arquivo-desordenado",
+    "title": "Tipo e gênero: cinco maneiras de organizar um trecho",
+    "scene": "Valmira, noite de tempestade. Mestre Anselmo, o arquivista, desapareceu e deixou a sala de leitura coberta de folhas misturadas. Irmã Brites, a copista, entrega a você a lamparina: \"Antes de juntar as páginas, aprenda a ler a forma de cada trecho.\"",
+    "rules": ["TT-01", "TT-02", "TT-03", "TT-04", "TT-05", "TT-06", "TT-09"],
+    "sections": [
+      {
+        "heading": "Tipo não é gênero (TT-01)",
+        "text": "Tipo textual é o modo como o trecho se organiza: para narrar, descrever, expor, argumentar ou orientar. Gênero textual é uma forma de comunicação reconhecida socialmente, com finalidade, contexto e interlocutores próprios: notícia, receita, edital, conto, anúncio, manual, requerimento, artigo de opinião. Um mesmo gênero pode combinar vários tipos, e nenhum gênero corresponde obrigatoriamente a um tipo só."
+      },
+      {
+        "heading": "Narrativo (TT-02)",
+        "text": "Relata acontecimentos, reais ou fictícios, articulados no tempo. Verbos de ação e marcadores de tempo são indícios, não prova: uma lista de instruções também ordena ações sem relatar nada que aconteceu."
+      },
+      {
+        "heading": "Descritivo (TT-03)",
+        "text": "Caracteriza seres, objetos, ambientes ou estados: propriedades, localização, aparência, sensações, condições. Adjetivos e verbos de estado são frequentes, mas não exclusivos."
+      },
+      {
+        "heading": "Expositivo (TT-04)",
+        "text": "Apresenta informações e esclarece conceitos ou processos, com definições, exemplos, comparações, causas e efeitos. O objetivo é explicar ou informar, não obter adesão a uma tese."
+      },
+      {
+        "heading": "Argumentativo (TT-05)",
+        "text": "Defende um posicionamento (a tese) por meio de razões, evidências, exemplos ou refutação (os argumentos)."
+      },
+      {
+        "heading": "Injuntivo (TT-06)",
+        "text": "Orienta ou solicita ações do destinatário: procedimentos, instruções, comandos, conselhos, prescrições. Pode usar imperativo, infinitivo ou construções de obrigação, como \"deve apresentar\". Não exige imperativo."
+      }
+    ],
+    "examples": [
+      { "source": "T01", "text": "Às oito horas, Lia abriu o arquivo, encontrou a carta e chamou o supervisor.", "answer": "Narrativo: encadeamento de acontecimentos.", "rule": "TT-02" },
+      { "source": "T02", "text": "O arquivo era estreito, úmido e tinha estantes de madeira escura.", "answer": "Descritivo: propriedades do ambiente.", "rule": "TT-03" },
+      { "source": "T03", "text": "Um arquivo digital armazena informações em formato eletrônico, permitindo sua recuperação por sistemas computacionais.", "answer": "Expositivo: definição e explicação.", "rule": "TT-04" },
+      { "source": "T04", "text": "O arquivo deveria abrir aos sábados, pois muitos trabalhadores não conseguem visitá-lo durante a semana.", "answer": "Argumentativo: tese e razão explícitas.", "rule": "TT-05" },
+      { "source": "T05", "text": "Abra o envelope, confira o número e registre a entrada no livro.", "answer": "Injuntivo: instruções.", "rule": "TT-06" },
+      { "source": "T06", "text": "Para retirar documentos, o visitante deve apresentar identificação.", "answer": "Injuntivo mesmo sem imperativo.", "rule": "TT-06" }
+    ],
+    "note": "Convenção deste jogo (TT-09): cinco tipos — narrativo, descritivo, expositivo, argumentativo e injuntivo. Algumas tradições juntam exposição e argumentação sob o nome \"dissertativo\", ou separam instrução de prescrição; aqui, \"injuntivo\" cobre as duas. Essas variantes não são erros: são outra convenção.",
+    "button": "Entendi — vamos às folhas"
+  },
+  {
+    "id": "l2-vizinhos",
+    "stage": "arquivo-desordenado",
+    "title": "Vizinhos que se confundem",
+    "scene": "Brites separa algumas folhas: \"Estas enganam até copista experiente. Repare na finalidade, não só nas palavras.\"",
+    "rules": ["TT-02", "TT-03", "TT-04", "TT-05", "TT-06"],
+    "sections": [
+      {
+        "heading": "Relatar ou orientar? (TT-02, TT-06)",
+        "text": "Verbos de ação em ordem aparecem tanto em relatos quanto em instruções. A narração conta o que aconteceu; a injunção indica o que o destinatário deve fazer."
+      },
+      {
+        "heading": "Descrever com verbo de ação (TT-03)",
+        "text": "Um verbo como \"apresentar\" pode apenas indicar uma característica. Se não há acontecimentos encadeados no tempo, o trecho continua descritivo."
+      },
+      {
+        "heading": "Informar ou defender? (TT-04, TT-05)",
+        "text": "O mesmo dado pode informar ou sustentar uma tese. O que decide é o papel dele no trecho: há uma posição sendo defendida com aquele dado? Uma explicação pode servir de argumento em outro contexto."
+      },
+      {
+        "heading": "Opinião isolada não basta (TT-05)",
+        "text": "\"Eu prefiro o arquivo antigo\" expressa opinião, mas, sem razões, não é uma argumentação desenvolvida. Por isso frases assim não aparecem neste jogo como questão de resposta única."
+      }
+    ],
+    "examples": [
+      { "source": "T07", "text": "O visitante apresentou identificação e retirou os documentos.", "answer": "Narrativo: relato, não instrução (compare com T06).", "rule": "TT-02, TT-06" },
+      { "source": "T08", "text": "O envelope era amarelado e apresentava três manchas de tinta.", "answer": "Descritivo, mesmo com verbo de ação aparente.", "rule": "TT-03" },
+      { "source": "T09", "text": "A biblioteca atende 200 pessoas por dia.", "answer": "Expositivo em contexto de informe factual.", "rule": "TT-04" },
+      { "source": "T10", "text": "A biblioteca precisa de mais funcionários: atende 200 pessoas por dia com apenas dois atendentes.", "answer": "Argumentativo: o dado sustenta a tese.", "rule": "TT-05" }
+    ],
+    "button": "Separar os pares"
+  },
+  {
+    "id": "l3-predominancia",
+    "stage": "arquivo-desordenado",
+    "title": "Documentos inteiros: predominância e gênero",
+    "scene": "Algumas folhas foram rasgadas ao meio. Para recompor os documentos, é preciso olhar o todo e as partes.",
+    "rules": ["TT-01", "TT-07", "TT-08"],
+    "sections": [
+      {
+        "heading": "Recorte ou texto inteiro? (TT-07)",
+        "text": "Primeiro, veja se a tarefa pede um trecho ou o documento todo. Textos mistos são classificados pela sequência dominante — a que realiza a finalidade principal — ou pela sequência do trecho pedido. Não conte verbos nem adjetivos: observe a finalidade e as marcas no contexto."
+      },
+      {
+        "heading": "Gênero vem da finalidade social (TT-08)",
+        "text": "Notícia comunica acontecimento de interesse público; receita culinária orienta preparo; manual ensina procedimentos; artigo de opinião sustenta posicionamento; conto constrói narrativa ficcional; verbete apresenta informação sobre um termo; relatório registra ou analisa fatos e atividades; edital divulga regras e condições de um procedimento; anúncio promove produto, serviço ou ideia; requerimento formaliza pedido. São tendências, não classificações rígidas: avalie o contexto."
+      },
+      {
+        "heading": "Uma frase só não define o gênero (TT-01)",
+        "text": "Sem contexto, não dá para decidir o gênero. O trecho T01 é narrativo, mas pode ser de um conto, de uma notícia ou de um depoimento."
+      }
+    ],
+    "examples": [
+      { "source": "T11", "text": "Em um manual: \"O selo é um dispositivo de autenticação. Posicione-o no canto inferior da folha e pressione.\"", "answer": "Gênero manual; sequência inicial expositiva e final injuntiva.", "rule": "TT-01, TT-07" },
+      { "source": "T12", "text": "Em um conto: \"A rua era silenciosa. Ao anoitecer, um mensageiro chegou e bateu à porta.\"", "answer": "Primeiro trecho descritivo; segundo narrativo.", "rule": "TT-07" },
+      { "source": "T14", "text": "Texto publicado em jornal, com título, data e relato de um acontecimento recente, sem defesa explícita de tese.", "answer": "Gênero notícia; o relato pode combinar narração e exposição.", "rule": "TT-01, TT-08" }
+    ],
+    "button": "Recompor os documentos"
+  },
+  {
+    "id": "l4-elementos",
+    "stage": "rede-de-mensageiros",
+    "title": "Os seis elementos da comunicação",
+    "scene": "O primeiro cadeado do arquivo reservado se abriu. Atrás dele, uma caixa de mensagens interceptadas: bilhetes de pombo-correio, cartas, avisos. Para saber quem falou com quem — e para quê —, Brites explica como uma mensagem é montada.",
+    "rules": ["FL-01"],
+    "sections": [
+      {
+        "heading": "Quem, para quem, com quê, sobre o quê (FL-01)",
+        "text": "Emissor: quem produz a mensagem. Receptor ou destinatário: a quem ela se dirige. Mensagem: aquilo que é comunicado — o enunciado concreto, com sua organização. Código: o sistema de signos e convenções usado, como a língua portuguesa. Canal ou contato: o meio e a condição de contato que permitem a comunicação — papel, voz, um bilhete levado por um pombo. Referente ou contexto: o assunto ou a situação de que a mensagem trata."
+      },
+      {
+        "heading": "Duas confusões comuns",
+        "text": "Código não é canal: o português é o código; a carta é o canal. Referente não é mensagem: a mensagem é o enunciado; o referente é o assunto a que ele se refere."
+      }
+    ],
+    "examples": [
+      { "source": "F16", "text": "Lia transmite em português pelo rádio à central: \"O portão está aberto.\"", "answer": "Emissor: Lia; receptor: central; código: português; canal: rádio; mensagem: o enunciado transmitido; referente: a condição do portão.", "rule": "FL-01" },
+      { "source": "F17", "text": "O diretor escreve em português a um funcionário, em carta impressa: \"Compareça à reunião às nove horas.\"", "answer": "Emissor: diretor; receptor: funcionário; canal: carta impressa; código: português; mensagem: a ordem escrita; referente: o comparecimento à reunião.", "rule": "FL-01" }
+    ],
+    "note": "Neste material, canal e contato são tratados de modo didático: não se cobra a diferença teórica entre suporte físico e contato psicológico.",
+    "button": "Abrir a caixa de mensagens"
+  },
+  {
+    "id": "l5-funcoes",
+    "stage": "rede-de-mensageiros",
+    "title": "As seis funções da linguagem",
+    "scene": "Brites espalha as mensagens sobre a mesa: \"Cada uma põe o foco num elemento diferente. Descubra o foco e você descobre a intenção de quem escreveu.\"",
+    "rules": ["FL-02", "FL-03", "FL-04", "FL-05", "FL-06", "FL-07"],
+    "sections": [
+      {
+        "heading": "Referencial, informativa ou denotativa (FL-02)",
+        "text": "Foco no referente: informa ou explica fatos e conceitos. Linguagem objetiva e dados verificáveis são indícios. A função não garante que a informação seja verdadeira."
+      },
+      {
+        "heading": "Emotiva ou expressiva (FL-03)",
+        "text": "Foco no emissor: sentimentos, avaliações, reações pessoais. Interjeições e vocabulário avaliativo são indícios. A primeira pessoa sozinha não basta: \"Eu registrei três pedidos\" pode ser só informação."
+      },
+      {
+        "heading": "Conativa ou apelativa (FL-04)",
+        "text": "Foco no destinatário: busca influenciar ações, escolhas ou atitudes — pedidos, instruções, campanhas, conselhos. Imperativo, vocativo e segunda pessoa são indícios, não critérios absolutos."
+      },
+      {
+        "heading": "Fática (FL-05)",
+        "text": "Foco no canal, no contato: abrir, manter, testar ou encerrar a comunicação. Cumprimentos e verificações como \"Está me ouvindo?\". Uma pergunta sobre o conteúdo não é, por isso, fática."
+      },
+      {
+        "heading": "Metalinguística (FL-06)",
+        "text": "Foco no código: a linguagem fala da própria linguagem — definições de palavras, explicações gramaticais. Falar de um objeto usando palavras não é, por si só, metalinguagem."
+      },
+      {
+        "heading": "Poética (FL-07)",
+        "text": "Foco na construção da mensagem: sonoridade, ritmo, repetições, jogos de palavras. Não é exclusiva da poesia. Uma rima ou metáfora isolada não garante a predominância poética."
+      }
+    ],
+    "examples": [
+      { "source": "F01", "text": "Boletim: \"O arquivo recebeu 36 solicitações nesta manhã.\"", "answer": "Referencial: informação sobre o assunto.", "rule": "FL-02" },
+      { "source": "F02", "text": "Diário: \"Que alívio! Estou muito feliz com a notícia.\"", "answer": "Emotiva: reação pessoal do emissor.", "rule": "FL-03" },
+      { "source": "F03", "text": "Aviso: \"Entregue o formulário até sexta-feira.\"", "answer": "Conativa: orienta o destinatário.", "rule": "FL-04" },
+      { "source": "F04", "text": "Rádio: \"Central, está me ouvindo? Teste, teste.\"", "answer": "Fática: verifica o contato.", "rule": "FL-05" },
+      { "source": "F05", "text": "Aula: \"O termo 'ontem' é um advérbio de tempo.\"", "answer": "Metalinguística: explica a língua.", "rule": "FL-06" },
+      { "source": "F06", "text": "Verso criado para explorar sons: \"Vento varre vales vazios.\"", "answer": "Poética: repetição sonora e construção da mensagem.", "rule": "FL-07" }
+    ],
+    "button": "Ler as mensagens"
+  },
+  {
+    "id": "l6-predominancia",
+    "stage": "rede-de-mensageiros",
+    "title": "Funções que convivem — e eixos que não se misturam",
+    "scene": "Algumas mensagens parecem dizer duas coisas ao mesmo tempo. Brites sorri: \"E dizem. A questão é qual intenção comanda.\"",
+    "rules": ["FL-03", "FL-04", "FL-05", "FL-08", "FL-09"],
+    "sections": [
+      {
+        "heading": "Predominância (FL-08)",
+        "text": "Várias funções podem coexistir numa mensagem. O objetivo comunicativo e as marcas do trecho indicam a predominante. Não classifique pelo gênero, pelo pronome ou pela pontuação isoladamente."
+      },
+      {
+        "heading": "Mesma forma, outro objetivo (FL-04, FL-05)",
+        "text": "A interrogação não decide a função: uma pergunta que testa o contato é fática; uma pergunta feita para conquistar a adesão de alguém é conativa."
+      },
+      {
+        "heading": "Tipo e função são eixos distintos (FL-09)",
+        "text": "Tipo descreve a organização do texto; função descreve o foco comunicativo. Uma instrução pode ser injuntiva e conativa; um relato de fatos pode ser narrativo e referencial; um trecho descritivo pode privilegiar a informação ou a expressão emotiva. Não são equivalências obrigatórias."
+      },
+      {
+        "heading": "Nomes equivalentes",
+        "text": "Conativa = apelativa; emotiva = expressiva; referencial = informativa (ou denotativa). Nas respostas digitadas, os nomes equivalentes valem."
+      }
+    ],
+    "examples": [
+      { "source": "F18", "text": "\"Você me ouve?\" num teste de rádio. \"Você concorda que devemos ampliar o horário?\" numa campanha para obter adesão.", "answer": "A primeira é fática; a segunda, conativa. O formato interrogativo não determina a função.", "rule": "FL-04, FL-05, FL-08" },
+      { "source": "F07", "text": "Relatório: \"Eu conferi os 15 documentos do lote.\"", "answer": "Referencial: informa uma atividade, apesar da primeira pessoa.", "rule": "FL-02, FL-03" },
+      { "source": "F14", "text": "Carta pessoal: \"Sinto saudade daquele lugar tão silencioso.\"", "answer": "Emotiva: sentimento; a descrição é secundária.", "rule": "FL-03, FL-08" },
+      { "source": "F15", "text": "Manual: \"Pressione o botão por três segundos.\"", "answer": "Tipo injuntivo, função conativa: categorias distintas.", "rule": "FL-09, TT-06" }
+    ],
+    "button": "Comparar as mensagens"
+  },
+  {
+    "id": "l7-tese",
+    "stage": "dossie-final",
+    "title": "Tese e argumento",
+    "scene": "O segundo cadeado cede. A última fechadura do arquivo reservado tem a forma de um lacre: só abre diante de um dossiê aprovado pelo Conselho. A votação sobre o fechamento do arquivo é amanhã, e o tesoureiro Gaspar Vilela e Irmã Brites já afixaram seus textos na porta da Câmara.",
+    "rules": ["TT-05"],
+    "sections": [
+      {
+        "heading": "O que é cada coisa (TT-05)",
+        "text": "Tese é a posição defendida. Argumento é a razão que a sustenta: um motivo, uma evidência, um exemplo, um dado. A conclusão pode estar explícita ou ficar para o leitor inferir — e a tese pode aparecer no começo ou no fim."
+      },
+      {
+        "heading": "Cuidados",
+        "text": "Opinião isolada não é argumentação desenvolvida. Dados objetivos podem funcionar como argumento. Frases que apenas situam o texto — quem escreve, de onde, em que momento — não são tese nem argumento."
+      }
+    ],
+    "examples": [
+      { "source": "T04", "text": "O arquivo deveria abrir aos sábados, pois muitos trabalhadores não conseguem visitá-lo durante a semana.", "answer": "Tese: abertura aos sábados. Argumento: a dificuldade de acesso durante a semana.", "rule": "TT-05" },
+      { "source": "T10", "text": "A biblioteca precisa de mais funcionários: atende 200 pessoas por dia com apenas dois atendentes.", "answer": "Tese: precisa de mais funcionários. Argumento: um dado (200 pessoas por dia, dois atendentes).", "rule": "TT-05" },
+      { "source": "T15", "text": "\"Eu prefiro o arquivo antigo.\"", "answer": "Opinião isolada: insuficiente para uma classificação argumentativa inequívoca.", "rule": "TT-05, TT-07" }
+    ],
+    "button": "Ler os textos da Câmara"
+  },
+  {
+    "id": "l8-fichas",
+    "stage": "dossie-final",
+    "title": "Fichas do dossiê: gênero, tipo e função",
+    "scene": "Para o Conselho aceitar o dossiê, cada documento precisa de uma ficha precisa — e cada conclusão, de um trecho que a prove.",
+    "rules": ["TT-01", "TT-07", "TT-08", "FL-08", "FL-09"],
+    "sections": [
+      {
+        "heading": "Três perguntas diferentes (TT-01, FL-09)",
+        "text": "Gênero: que forma social é esta (notícia, receita, verbete, requerimento…)? Tipo: como o texto se organiza (narra, descreve, expõe, argumenta, orienta)? Função: em que elemento a mensagem põe o foco (referente, emissor, destinatário, canal, código ou a própria mensagem)? Cada pergunta tem a sua resposta."
+      },
+      {
+        "heading": "Justificar com trechos (TT-07, FL-08)",
+        "text": "Uma classificação vale pela evidência: aponte o trecho que realiza a finalidade principal. Trechos secundários — um relato que justifica um pedido, uma informação dentro de uma ordem — existem, mas não comandam o texto."
+      }
+    ],
+    "examples": [
+      { "source": "F15", "text": "Manual: \"Pressione o botão por três segundos.\"", "answer": "Gênero manual; tipo injuntivo; função conativa.", "rule": "FL-09, TT-06" },
+      { "source": "T13", "text": "Carta formal dirigida a uma autoridade pedindo acesso a um documento.", "answer": "Gênero requerimento, se a situação e a estrutura formal do pedido forem dadas.", "rule": "TT-08" },
+      { "source": "F09", "text": "Dicionário: \"'Arquivo': substantivo masculino.\"", "answer": "Metalinguística: descreve uma unidade do código.", "rule": "FL-06" }
+    ],
+    "button": "Montar as fichas"
+  },
+  {
+    "id": "l9-dossie",
+    "stage": "dossie-final",
+    "title": "O dossiê final",
+    "scene": "Véspera da votação. Brites fecha o códice de regras: \"Daqui em diante, é você quem responde. O Conselho só aceita um dossiê sem rasuras.\"",
+    "rules": ["TT-01", "FL-08"],
+    "sections": [
+      {
+        "heading": "Como funciona",
+        "text": "São 12 documentos inéditos, um para cada habilidade estudada. Você responde a todos e entrega o dossiê; só então aparece a correção, com a explicação de cada item."
+      },
+      {
+        "heading": "Sem consulta e sem segunda tentativa",
+        "text": "Durante o dossiê, o códice de regras fica fechado, e cada documento recebe uma única resposta."
+      },
+      {
+        "heading": "Para lacrar",
+        "text": "O Conselho exige pelo menos 90% de acerto. Se faltar, você lê a correção e monta um novo dossiê, com documentos diferentes. Não há limite de tentativas."
+      }
+    ],
+    "button": "Abrir o dossiê"
+  }
+]

@@ -1,0 +1,127 @@
+<%- include('../partials/head', { pageWidth: 920, styles: ['/arcade/shared/arcade.css'] }) %>
+<%
+  const completed = session.status === 'completed';
+  const outcomeLabel = { correct: '✓ Correta', partial: '◐ Parcial', incorrect: '✗ Incorreta' };
+  const outcomeClass = { correct: 'badge-success', partial: 'badge-warning', incorrect: 'badge-danger' };
+  const ratio = function (part, total) { return part + ' de ' + total + (total ? ' (' + formatPercent(part, total) + ')' : ''); };
+%>
+<nav class="breadcrumb" aria-label="Você está em">
+  <a href="/arcade">Arcade</a><span class="breadcrumb-separator" aria-hidden="true">›</span><% if (campaignAvailable) { %><a href="/arcade/campanhas/<%= session.campaignId %>"><%= session.campaignTitle %></a><% } else { %><span><%= session.campaignTitle %></span><% } %><span class="breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page">Resultado</span>
+</nav>
+<div class="page-header">
+  <div>
+    <h1 class="title-lg">Resultado</h1>
+    <div class="page-meta page-meta-lg">
+      <span class="meta-title"><%= session.campaignTitle %></span>
+      <span>Versão <%= session.campaignVersion %></span>
+      <% if (completed) { %>
+        <span class="badge badge-success">Concluída em <%= formatDateTimeAt(session.finishedAt) %></span>
+      <% } else { %>
+        <span class="badge badge-muted">Abandonada em <%= formatDateTimeAt(session.finishedAt) %></span>
+      <% } %>
+      <% if (session.isDemo) { %><span class="badge badge-warning">Demonstração</span><% } %>
+    </div>
+  </div>
+  <% if (campaignAvailable) { %>
+    <div class="page-actions">
+      <form method="post" action="/arcade/campanhas/<%= session.campaignId %>/iniciar" class="inline-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <button type="submit" class="button button-primary">Jogar de novo</button>
+      </form>
+    </div>
+  <% } %>
+</div>
+
+<div class="stack stack-tight">
+  <% if (session.isDemo) { %>
+    <div class="alert alert-info" role="note">Partida de demonstração: os números abaixo não entram no seu nível nem nas estatísticas de estudo.</div>
+  <% } %>
+  <% if (!versionAvailable) { %>
+    <div class="alert alert-info" role="note">A versão <%= session.campaignVersion %> desta campanha não está mais disponível para jogar. O resultado continua guardado.</div>
+  <% } %>
+
+  <section class="card result-summary" aria-labelledby="resumo">
+    <h2 id="resumo" class="sr-only">Resumo</h2>
+    <div class="score-panel">
+      <span class="stat-label">Pontuação</span>
+      <div class="score-line">
+        <span class="stat-value"><%= session.score %></span>
+        <span class="score-scale">/ <%= session.maxScore %></span>
+      </div>
+      <p class="score-percent"><%= formatPercent(session.score, session.maxScore) %> dos pontos (melhor resposta de cada desafio)</p>
+      <progress class="progress score-bar" value="<%= session.score %>" max="<%= session.maxScore || 1 %>" aria-hidden="true"></progress>
+    </div>
+    <dl class="result-stats">
+      <div class="stat stat-right">
+        <dt class="stat-label">Certas na 1ª tentativa</dt>
+        <dd><span class="stat-value"><%= overall.firstTryCorrect %></span><span class="stat-note">de <%= plural(overall.firstTries, 'desafio', 'desafios') %></span></dd>
+      </div>
+      <div class="stat">
+        <dt class="stat-label">Respostas</dt>
+        <dd>
+          <span class="stat-value"><%= overall.attempts %></span>
+          <span class="stat-note"><%= overall.correct %> <%= overall.correct === 1 ? 'certa' : 'certas' %>, <%= overall.partial %> <%= overall.partial === 1 ? 'parcial' : 'parciais' %>, <%= overall.incorrect %> <%= overall.incorrect === 1 ? 'errada' : 'erradas' %></span>
+        </dd>
+      </div>
+      <div class="stat">
+        <dt class="stat-label"><%= session.isDemo ? 'XP de demonstração' : 'XP ganho' %></dt>
+        <dd><span class="stat-value"><%= session.xpAwarded %></span><span class="stat-note">acertos repetidos não rendem XP de novo</span></dd>
+      </div>
+      <div class="stat stat-wide">
+        <dt class="stat-label">Duração</dt>
+        <dd><span class="stat-clock"><%= formatClock(session.durationSeconds ?? 0) %></span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="card list-card" aria-labelledby="habilidades">
+    <div class="list-card-header"><h2 id="habilidades">Habilidades</h2></div>
+    <% if (!skills.length) { %>
+      <p class="list-card-empty">Nenhum desafio foi respondido nesta partida.</p>
+    <% } else { %>
+      <table class="table responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">Habilidade</th>
+            <th scope="col">Certas na 1ª tentativa</th>
+            <th scope="col">Certas nas revisões</th>
+            <th scope="col">Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% skills.forEach(function (skill) { %>
+            <tr>
+              <td data-label="Habilidade"><%= skill.title %></td>
+              <td data-label="Certas na 1ª tentativa"><%= ratio(skill.tally.firstTryCorrect, skill.tally.firstTries) %></td>
+              <td data-label="Certas nas revisões"><%= skill.tally.retries ? ratio(skill.tally.retryCorrect, skill.tally.retries) : '—' %></td>
+              <td data-label="Pontos"><%= skill.tally.points %> de <%= plural(skill.tally.maxPoints, 'ponto', 'pontos') %> <span class="muted">(todas as respostas)</span></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </section>
+
+  <% if (challenges.length) { %>
+    <section class="card list-card" aria-labelledby="desafios">
+      <div class="list-card-header"><h2 id="desafios">Desafios</h2></div>
+      <ul class="list-card-rows">
+        <% challenges.forEach(function (challenge) { %>
+          <li>
+            <div class="list-card-main">
+              <span class="arcade-mistake-prompt"><%= challenge.prompt %></span>
+              <div class="list-card-meta"><%= plural(challenge.attempts, 'resposta', 'respostas') %> · melhor: <%= challenge.best %> de <%= plural(challenge.max, 'ponto', 'pontos') %></div>
+            </div>
+            <div class="list-card-side arcade-outcomes">
+              <span class="badge <%= outcomeClass[challenge.first] %>">1ª: <%= outcomeLabel[challenge.first] %></span>
+              <% if (challenge.attempts > 1) { %>
+                <span class="badge <%= outcomeClass[challenge.last] %>">Última: <%= outcomeLabel[challenge.last] %></span>
+              <% } %>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  <% } %>
+</div>
+<%- include('../partials/foot') %>

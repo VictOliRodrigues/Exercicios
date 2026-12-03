@@ -1,0 +1,166 @@
+<%- include('../partials/head', { pageWidth: 1040, styles: ['/arcade/shared/arcade.css'] }) %>
+<%
+  const manifest = entry.manifest;
+  const statusLabel = { in_progress: 'Em andamento', completed: 'Concluída', abandoned: 'Abandonada' };
+  const statusBadge = { in_progress: 'badge-teal', completed: 'badge-success', abandoned: 'badge-muted' };
+  const ratio = function (part, total) { return part + ' de ' + total + (total ? ' (' + formatPercent(part, total) + ')' : ''); };
+%>
+<nav class="breadcrumb" aria-label="Você está em">
+  <a href="/arcade">Arcade</a><span class="breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page"><%= manifest.title %></span>
+</nav>
+<div class="page-header">
+  <div>
+    <h1 class="title-lg"><%= manifest.title %></h1>
+    <div class="page-meta">
+      <% if (entry.isDemo) { %><span class="badge badge-warning">Demonstração</span><% } %>
+      <span><%= manifest.subject %></span>
+      <span>Versão <%= manifest.version %></span>
+    </div>
+    <p class="page-lead"><%= manifest.description %></p>
+  </div>
+  <div class="page-actions">
+    <% if (inProgress) { %>
+      <form method="post" action="/arcade/campanhas/<%= manifest.id %>/iniciar" class="inline-form"
+            data-confirm="A partida em andamento vai ficar no histórico como abandonada, e uma nova começa do zero."
+            data-confirm-title="Recomeçar a campanha?" data-confirm-button="Recomeçar">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <input type="hidden" name="recomecar" value="1">
+        <button type="submit" class="button button-secondary">Recomeçar</button>
+      </form>
+      <a class="button button-primary" href="/arcade/sessoes/<%= inProgress.id %>">Continuar partida</a>
+    <% } else { %>
+      <form method="post" action="/arcade/campanhas/<%= manifest.id %>/iniciar" class="inline-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+        <button type="submit" class="button button-primary">Iniciar partida</button>
+      </form>
+    <% } %>
+  </div>
+</div>
+
+<div class="stack">
+  <% if (entry.isDemo) { %>
+    <div class="alert alert-info" role="note">Demonstração técnica: conteúdo fictício, sem relação com nenhuma matéria. O XP daqui fica separado e não entra no seu nível nem nas estatísticas de estudo.</div>
+  <% } %>
+
+  <section class="card list-card" aria-labelledby="fases">
+    <div class="list-card-header"><h2 id="fases">Fases</h2></div>
+    <ol class="arcade-stage-list">
+      <% stages.forEach(function (stage) { %>
+        <li>
+          <div>
+            <strong><%= stage.title %></strong>
+            <% if (stage.description) { %><p class="muted"><%= stage.description %></p><% } %>
+          </div>
+          <% if (stage.progress) { %>
+            <span class="badge badge-success">✓ Concluída<% if (stage.progress.maxScore) { %> · melhor: <%= stage.progress.bestScore %> de <%= plural(stage.progress.maxScore, 'ponto', 'pontos') %><% } %></span>
+          <% } else { %>
+            <span class="badge badge-muted">Não concluída</span>
+          <% } %>
+        </li>
+      <% }) %>
+    </ol>
+  </section>
+
+  <section class="card list-card" aria-labelledby="desempenho">
+    <div class="list-card-header">
+      <h2 id="desempenho">Desempenho por habilidade</h2>
+      <% if (overall.attempts) { %><span class="list-card-count"><%= plural(overall.attempts, 'resposta', 'respostas') %></span><% } %>
+    </div>
+    <% if (!skills.length) { %>
+      <p class="list-card-empty">Os acertos e erros de cada habilidade aparecem aqui depois da primeira resposta.</p>
+    <% } else { %>
+      <table class="table responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">Habilidade</th>
+            <th scope="col">Certas na 1ª tentativa</th>
+            <th scope="col">Certas nas revisões</th>
+            <th scope="col">Parciais</th>
+            <th scope="col">Respostas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% skills.forEach(function (skill) { %>
+            <tr>
+              <td data-label="Habilidade"><%= skill.title %></td>
+              <td data-label="Certas na 1ª tentativa"><%= ratio(skill.tally.firstTryCorrect, skill.tally.firstTries) %></td>
+              <td data-label="Certas nas revisões"><%= skill.tally.retries ? ratio(skill.tally.retryCorrect, skill.tally.retries) : '—' %></td>
+              <td data-label="Parciais"><%= skill.tally.partial %></td>
+              <td data-label="Respostas"><%= skill.tally.attempts %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </section>
+
+  <section class="card list-card" aria-labelledby="erros">
+    <div class="list-card-header">
+      <h2 id="erros">Erros para revisar</h2>
+      <% if (mistakes.length) { %><span class="list-card-count"><%= plural(mistakes.length, 'desafio', 'desafios') %></span><% } %>
+    </div>
+    <% if (!mistakes.length) { %>
+      <p class="list-card-empty">Nenhum erro registrado nesta campanha.</p>
+    <% } else { %>
+      <ul class="list-card-rows">
+        <% mistakes.forEach(function (mistake) { %>
+          <li>
+            <div class="list-card-main">
+              <span class="arcade-mistake-prompt"><%= mistake.prompt %></span>
+              <div class="list-card-meta"><% if (mistake.stageTitle) { %><%= mistake.stageTitle %> · <% } %><%= plural(mistake.errors, 'erro', 'erros') %> · último em <%= formatDateTimeAt(mistake.lastErrorAt) %> · versão <%= mistake.version %></div>
+            </div>
+            <div class="list-card-side">
+              <% if (mistake.resolvedLater) { %>
+                <span class="badge badge-success">✓ Acertou depois</span>
+              <% } else { %>
+                <span class="badge badge-warning">Pendente</span>
+              <% } %>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+
+  <section class="card list-card" aria-labelledby="partidas">
+    <div class="list-card-header">
+      <h2 id="partidas">Partidas</h2>
+      <% if (sessions.length) { %><span class="list-card-count"><%= plural(sessions.length, 'partida', 'partidas') %></span><% } %>
+    </div>
+    <% if (!sessions.length) { %>
+      <p class="list-card-empty">Você ainda não jogou esta campanha.</p>
+    <% } else { %>
+      <table class="table responsive-table">
+        <thead>
+          <tr>
+            <th scope="col">Início</th>
+            <th scope="col">Versão</th>
+            <th scope="col">Situação</th>
+            <th scope="col">Pontos</th>
+            <th scope="col">XP</th>
+            <th scope="col"><span class="sr-only">Abrir</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% sessions.forEach(function (item) { %>
+            <tr>
+              <td data-label="Início" class="nowrap"><%= formatDateTime(item.startedAt) %></td>
+              <td data-label="Versão"><%= item.campaignVersion %></td>
+              <td data-label="Situação"><span class="badge <%= statusBadge[item.status] %>"><%= statusLabel[item.status] %></span></td>
+              <td data-label="Pontos"><%= item.score %> de <%= item.maxScore %></td>
+              <td data-label="XP"><%= item.xpAwarded %><% if (entry.isDemo) { %> <span class="muted">(demo)</span><% } %></td>
+              <td class="cell-end">
+                <% if (item.status === 'in_progress') { %>
+                  <a class="table-link" href="/arcade/sessoes/<%= item.id %>">Continuar</a>
+                <% } else { %>
+                  <a class="table-link" href="/arcade/sessoes/<%= item.id %>/resultado">Ver resultado</a>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/foot') %>

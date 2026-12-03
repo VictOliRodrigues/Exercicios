@@ -1,0 +1,85 @@
+<%- include('../partials/head', { pageWidth: 1040, styles: ['/arcade/shared/arcade.css'] }) %>
+<div class="page-header">
+  <div>
+    <h1 class="title-lg">Arcade</h1>
+    <p class="page-lead">Jogos de estudo com desafios corrigidos na hora. Seu progresso é só seu.</p>
+  </div>
+</div>
+
+<div class="stack">
+  <section class="card arcade-profile" aria-labelledby="seu-progresso">
+    <h2 id="seu-progresso" class="sr-only">Seu progresso</h2>
+    <div class="arcade-level">
+      <span class="stat-label">Nível</span>
+      <span class="stat-value"><%= level.level %></span>
+      <span class="stat-note"><%= level.xp.toLocaleString('pt-BR') %> XP · faltam <%= level.toNext %> XP para o próximo</span>
+      <progress class="progress" value="<%= level.intoLevel %>" max="<%= level.intoLevel + level.toNext %>" aria-label="<%= level.intoLevel %> de <%= level.intoLevel + level.toNext %> XP neste nível"></progress>
+    </div>
+    <dl class="arcade-profile-stats">
+      <div>
+        <dt class="stat-label">Respostas de estudo</dt>
+        <dd><%= study.attempts.toLocaleString('pt-BR') %></dd>
+      </div>
+      <div>
+        <dt class="stat-label">Certas na 1ª tentativa</dt>
+        <dd><%= study.firstTryCorrect %> de <%= study.firstTries %><% if (study.firstTries) { %> <span class="muted">(<%= formatPercent(study.firstTryCorrect, study.firstTries) %>)</span><% } %></dd>
+      </div>
+      <% if (profile.demoXp) { %>
+        <div>
+          <dt class="stat-label">XP da demonstração</dt>
+          <dd><%= profile.demoXp %> <span class="muted">(não conta no nível)</span></dd>
+        </div>
+      <% } %>
+    </dl>
+    <p class="hint">XP mede o quanto você jogou; os acertos medem o desempenho. Cada acerto rende XP uma vez só, mesmo jogando de novo.</p>
+  </section>
+
+  <section class="card list-card" aria-labelledby="campanhas">
+    <div class="list-card-header">
+      <h2 id="campanhas">Campanhas</h2>
+      <% if (items.length) { %><span class="list-card-count"><%= plural(items.length, 'campanha', 'campanhas') %></span><% } %>
+    </div>
+    <% if (!items.length) { %>
+      <p class="list-card-empty">Ainda não há campanhas publicadas. Quando uma campanha for adicionada ao sistema, ela aparece aqui.</p>
+    <% } else { %>
+      <ul class="list-card-rows">
+        <% items.forEach(function (item) { %>
+          <% const manifest = item.entry.manifest; %>
+          <li class="arcade-campaign-row">
+            <div class="list-card-main">
+              <a class="list-card-title" href="/arcade/campanhas/<%= manifest.id %>"><%= manifest.title %></a>
+              <div class="arcade-badges">
+                <% if (item.entry.isDemo) { %>
+                  <span class="badge badge-warning">Demonstração</span>
+                <% } else { %>
+                  <span class="badge badge-info"><%= manifest.subject %></span>
+                <% } %>
+                <% if (item.inProgress) { %>
+                  <span class="badge badge-teal">Em andamento</span>
+                <% } else if (item.completedCount) { %>
+                  <span class="badge badge-success">Concluída <%= item.completedCount === 1 ? '1 vez' : item.completedCount + ' vezes' %></span>
+                <% } else { %>
+                  <span class="badge badge-muted">Não iniciada</span>
+                <% } %>
+              </div>
+              <p class="arcade-description"><%= manifest.description %></p>
+              <div class="list-card-meta">Versão <%= manifest.version %> · <%= plural(manifest.stages.length, 'fase', 'fases') %></div>
+            </div>
+            <div class="list-card-side">
+              <% if (item.inProgress) { %>
+                <a class="button button-primary button-small" href="/arcade/sessoes/<%= item.inProgress.id %>">Continuar</a>
+              <% } else { %>
+                <form method="post" action="/arcade/campanhas/<%= manifest.id %>/iniciar" class="inline-form">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+                  <button type="submit" class="button button-primary button-small">Iniciar</button>
+                </form>
+              <% } %>
+              <a class="link-strong" href="/arcade/campanhas/<%= manifest.id %>">Detalhes →</a>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </section>
+</div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,779 @@
+/* "O Arquivo das Mensagens" v1: pergaminho, tinta e lacre. Tudo preso a
+   .arcade-campaign-arquivo-das-mensagens; sem imagens nem fontes externas. */
+.arcade-campaign-arquivo-das-mensagens {
+  --adm-parchment: #f7efdc;
+  --adm-parchment-deep: #efe2c2;
+  --adm-edge: #c9b184;
+  --adm-ink: #3b2a17;
+  --adm-ink-soft: #6a5238;
+  --adm-wax: #9b2c22;
+  --adm-wax-soft: #f6dcd6;
+  --adm-gold: #a8730c;
+  --adm-moss: #3f6b34;
+  --adm-moss-soft: #e2eedb;
+  --adm-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .arcade-campaign-arquivo-das-mensagens {
+    --adm-parchment: #241d14;
+    --adm-parchment-deep: #2d2419;
+    --adm-edge: #5a4a30;
+    --adm-ink: #f1e6cf;
+    --adm-ink-soft: #cdbb98;
+    --adm-wax: #ff8f7f;
+    --adm-wax-soft: #3d1f1a;
+    --adm-gold: #e8b955;
+    --adm-moss: #a7d897;
+    --adm-moss-soft: #1d2e19;
+  }
+}
+
+:root[data-theme='dark'] .arcade-campaign-arquivo-das-mensagens {
+  --adm-parchment: #241d14;
+  --adm-parchment-deep: #2d2419;
+  --adm-edge: #5a4a30;
+  --adm-ink: #f1e6cf;
+  --adm-ink-soft: #cdbb98;
+  --adm-wax: #ff8f7f;
+  --adm-wax-soft: #3d1f1a;
+  --adm-gold: #e8b955;
+  --adm-moss: #a7d897;
+  --adm-moss-soft: #1d2e19;
+}
+
+/* Documentos e falas preservam as quebras de linha do texto (cartas, editais, diálogos). */
+.arcade-campaign-arquivo-das-mensagens .arcade-context,
+.arcade-campaign-arquivo-das-mensagens .arcade-fill,
+.arcade-campaign-arquivo-das-mensagens .arcade-explanation,
+.arcade-campaign-arquivo-das-mensagens .adm-quote,
+.arcade-campaign-arquivo-das-mensagens .adm-scene-text {
+  white-space: pre-line;
+}
+
+.arcade-campaign-arquivo-das-mensagens .arcade-context {
+  border-left-color: var(--adm-wax);
+  background: var(--adm-parchment);
+  color: var(--adm-ink);
+  font-family: var(--adm-serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.arcade-campaign-arquivo-das-mensagens .arcade-prompt {
+  font-family: var(--adm-serif);
+}
+
+/* Na associação, os textos da esquerda são frases, não letras soltas. */
+.arcade-campaign-arquivo-das-mensagens .arcade-match-left {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.arcade-campaign-arquivo-das-mensagens .arcade-match-row {
+  grid-template-columns: minmax(0, 3fr) auto minmax(9rem, 2fr);
+}
+
+/* ===== Cena ===== */
+.adm-scene {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.adm-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--adm-edge);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--adm-parchment), var(--adm-parchment-deep));
+  color: var(--adm-ink);
+  box-shadow: inset 0 0 0 4px var(--adm-parchment), inset 0 0 0 5px var(--adm-edge);
+}
+
+.adm-banner p {
+  margin: 0;
+}
+
+.adm-banner-text {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+}
+
+.adm-kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adm-ink-soft);
+}
+
+.adm-phase {
+  margin: 0;
+  font-family: var(--adm-serif);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.adm-objective {
+  font-family: var(--adm-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.adm-mode-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--adm-ink-soft);
+}
+
+.adm-mode {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--adm-edge);
+  border-radius: 999px;
+  background: var(--adm-parchment);
+  color: var(--adm-ink);
+  font-weight: 600;
+}
+
+.adm-mode-final,
+.adm-mode-relatorio {
+  border-color: var(--adm-wax);
+  color: var(--adm-wax);
+}
+
+.adm-mode-epilogo {
+  border-color: var(--adm-moss);
+  color: var(--adm-moss);
+}
+
+.adm-dossier-line {
+  font-size: 0.875rem;
+}
+
+.adm-locks {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-lock {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  grid-template-areas: 'icon title' 'icon state';
+  column-gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px dashed var(--adm-edge);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.adm-lock-icon {
+  grid-area: icon;
+  align-self: center;
+  font-size: 1.25rem;
+}
+
+.adm-lock-title {
+  grid-area: title;
+  font-weight: 600;
+}
+
+.adm-lock-state {
+  grid-area: state;
+  font-size: 0.75rem;
+  color: var(--adm-ink-soft);
+}
+
+.adm-lock.is-open {
+  border-style: solid;
+  border-color: var(--adm-moss);
+  background: var(--adm-moss-soft);
+}
+
+.adm-lock.is-open .adm-lock-state {
+  color: var(--adm-moss);
+  font-weight: 600;
+}
+
+.adm-epilogue {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--adm-moss);
+  border-radius: var(--radius);
+  background: var(--adm-moss-soft);
+  color: var(--adm-ink);
+  font-family: var(--adm-serif);
+  line-height: 1.6;
+}
+
+.adm-epilogue h3 {
+  margin: 0 0 0.375rem;
+}
+
+.adm-epilogue p {
+  margin: 0;
+}
+
+/* Gavetas: pistas, códice e progresso */
+.adm-drawers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.adm-drawer {
+  border: 1px solid var(--adm-edge);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.adm-drawer[open] {
+  grid-column: 1 / -1;
+}
+
+.adm-drawer > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.875rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.adm-drawer > summary:focus-visible,
+.adm-codex-entry > summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 8px;
+}
+
+.adm-count {
+  min-width: 1.75rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--adm-parchment-deep);
+  color: var(--adm-ink);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.adm-drawer-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0.875rem 0.875rem;
+}
+
+.adm-empty,
+.adm-note {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.adm-clues {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.adm-clues li {
+  font-family: var(--adm-serif);
+  line-height: 1.5;
+}
+
+.adm-clue-stage {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.adm-codex {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.adm-codex-entry {
+  padding: 0.25rem 0.75rem;
+  border-left: 3px solid var(--adm-gold);
+  background: var(--surface-subtle);
+}
+
+.adm-codex-entry > summary {
+  padding: 0.375rem 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.adm-codex-entry h4 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.adm-codex-entry p {
+  margin: 0 0 0.5rem;
+}
+
+.adm-skills {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.adm-skills th,
+.adm-skills td {
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--divider);
+  text-align: left;
+  vertical-align: top;
+}
+
+.adm-skills td {
+  white-space: nowrap;
+}
+
+.adm-skills tbody th {
+  font-weight: 500;
+}
+
+/* ===== Lição ===== */
+.adm-lesson {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.adm-lesson h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-family: var(--adm-serif);
+  font-size: 1.0625rem;
+}
+
+.adm-lesson p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.adm-scene-text {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--adm-parchment);
+  color: var(--adm-ink);
+  font-family: var(--adm-serif);
+  font-style: italic;
+}
+
+.adm-lesson-section p {
+  max-width: 70ch;
+}
+
+.adm-rules {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.adm-examples ul {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-example {
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--adm-edge);
+  border-radius: 8px;
+  background: var(--surface-subtle);
+}
+
+.adm-quote {
+  font-family: var(--adm-serif);
+  font-size: 1.0313rem;
+}
+
+.adm-example .adm-quote::before {
+  content: '“';
+}
+
+.adm-example .adm-quote::after {
+  content: '”';
+}
+
+.adm-example p.adm-example-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  margin-top: 0.375rem;
+}
+
+.adm-rule {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.adm-note {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--adm-gold);
+  background: var(--surface-subtle);
+}
+
+/* ===== Retorno do treino ===== */
+.adm-hints,
+.adm-clue-found {
+  margin-top: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 8px;
+}
+
+.adm-hints {
+  border: 1px dashed var(--adm-gold);
+}
+
+.adm-hints ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.adm-clue-found {
+  border: 1px solid var(--adm-edge);
+  background: var(--adm-parchment);
+  color: var(--adm-ink);
+  font-family: var(--adm-serif);
+}
+
+.adm-clue-found p,
+.adm-hints p {
+  margin: 0;
+}
+
+.adm-hints-title {
+  font-family: system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ===== Dossiê: veredito e correção ===== */
+.adm-verdict {
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  border: 2px solid var(--adm-edge);
+}
+
+.adm-verdict p {
+  margin: 0;
+}
+
+.adm-verdict.is-pass {
+  border-color: var(--adm-moss);
+  background: var(--adm-moss-soft);
+}
+
+.adm-verdict.is-fail {
+  border-color: var(--adm-wax);
+  background: var(--adm-wax-soft);
+}
+
+.adm-verdict .adm-verdict-title {
+  margin-bottom: 0.25rem;
+  font-family: var(--adm-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.adm-report {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-report-item {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--border);
+  border-radius: 8px;
+}
+
+.adm-report-item p {
+  margin: 0;
+}
+
+.adm-report-item.is-correct {
+  border-left-color: var(--success-text);
+}
+
+.adm-report-item.is-partial {
+  border-left-color: var(--warning-icon);
+}
+
+.adm-report-item.is-incorrect {
+  border-left-color: var(--error-text);
+}
+
+.adm-report-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.adm-report-title {
+  font-weight: 700;
+}
+
+.adm-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.adm-badge.is-correct {
+  color: var(--success-text);
+}
+
+.adm-badge.is-partial {
+  color: var(--warning-text);
+}
+
+.adm-badge.is-incorrect {
+  color: var(--error-text);
+}
+
+.adm-report-prompt {
+  font-family: var(--adm-serif);
+}
+
+/* ===== Mecânica: seleção de evidências ===== */
+.adm-document {
+  margin: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--adm-edge);
+  border-radius: 8px;
+  background: var(--adm-parchment);
+  color: var(--adm-ink);
+  font-family: var(--adm-serif);
+  font-size: 1.0625rem;
+  line-height: 2.1;
+}
+
+.adm-segment {
+  display: inline;
+  padding: 0.125rem 0.25rem;
+  border: 0;
+  border-bottom: 2px dotted var(--adm-edge);
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.adm-segment:hover {
+  background: var(--adm-parchment-deep);
+}
+
+.adm-segment:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.adm-segment[aria-pressed='true'] {
+  border-bottom: 2px solid var(--adm-wax);
+  background: var(--adm-wax-soft);
+  font-weight: 600;
+}
+
+/* Marca visível sem depender só da cor. */
+.adm-segment[aria-pressed='true']::before {
+  content: '✎ ';
+  color: var(--adm-wax);
+}
+
+.adm-evidence-status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* ===== Mecânica: ficha ===== */
+.adm-folders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-folder {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.625rem 0.75rem;
+  border: 2px dashed var(--adm-edge);
+  border-radius: 4px 12px 4px 4px;
+  background: var(--adm-parchment-deep);
+  color: var(--adm-ink);
+}
+
+.adm-folder.is-over {
+  border-style: solid;
+  border-color: var(--adm-wax);
+}
+
+.adm-folder-name {
+  font-family: var(--adm-serif);
+  font-weight: 700;
+}
+
+.adm-folder-count {
+  font-size: 0.75rem;
+  color: var(--adm-ink-soft);
+}
+
+.adm-ficha {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm-ficha-row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--adm-edge);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.adm-ficha-row.is-filed {
+  border-left-color: var(--adm-gold);
+}
+
+.adm-ficha-row.is-dragging {
+  opacity: 0.6;
+}
+
+.adm-ficha-text {
+  display: flex;
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.adm-ficha-text[draggable='true'] {
+  cursor: grab;
+}
+
+.adm-ficha-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--adm-parchment-deep);
+  color: var(--adm-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.adm-ficha-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.adm-ficha-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.adm-ficha-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.adm-ficha-field select {
+  min-height: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.adm-ficha-field select:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .adm-banner.is-unlocking .adm-lock.is-open {
+    animation: adm-unlock 0.9s ease-out;
+  }
+
+  @keyframes adm-unlock {
+    from {
+      transform: scale(0.94);
+      box-shadow: 0 0 0 rgba(168, 115, 12, 0);
+    }
+
+    to {
+      transform: scale(1);
+      box-shadow: 0 0 18px rgba(168, 115, 12, 0.55);
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .adm-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-drawers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-phase {
+    font-size: 1.1875rem;
+  }
+
+  .arcade-campaign-arquivo-das-mensagens .arcade-match-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arcade-campaign-arquivo-das-mensagens .arcade-match-arrow {
+    display: none;
+  }
+}

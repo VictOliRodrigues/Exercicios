@@ -4,7 +4,16 @@ import { createFileStore } from '../src/crypto/file-store.js';
 import { createCryptoService } from '../src/crypto/index.js';
 import { createKeyring } from '../src/crypto/keys.js';
 import { createDatabase } from '../src/db/client.js';
-import { folders, questionBanks, questions, studyGroups, users } from '../src/db/schema.js';
+import {
+  arcadeActions,
+  arcadeAttempts,
+  arcadeSessions,
+  folders,
+  questionBanks,
+  questions,
+  studyGroups,
+  users,
+} from '../src/db/schema.js';
 import { decryptQuestion, decryptTitle } from '../src/modules/banks/banks.service.js';
 import { decryptFolderName } from '../src/modules/folders/folders.service.js';
 import { decryptGroupName } from '../src/modules/groups/groups.service.js';
@@ -66,9 +75,41 @@ try {
     for (const row of questionRows) check('questão', row.id, () => decryptQuestion(crypto, row));
   }
 
+  // Arcade: estado das partidas, respostas e retornos guardados.
+  const sessionRows = await db
+    .select({ id: arcadeSessions.id, stateEnc: arcadeSessions.stateEnc })
+    .from(arcadeSessions);
+  for (const row of sessionRows) {
+    check('partida do Arcade', row.id, () =>
+      crypto.decryptField(row.stateEnc, 'arcade_sessions', 'state', row.id),
+    );
+  }
+  const arcadeAttemptRows = await db
+    .select({ id: arcadeAttempts.id, answerEnc: arcadeAttempts.answerEnc })
+    .from(arcadeAttempts);
+  for (const row of arcadeAttemptRows) {
+    check('resposta do Arcade', row.id, () =>
+      crypto.decryptField(row.answerEnc, 'arcade_attempts', 'answer', row.id),
+    );
+  }
+  const actionRows = await db
+    .select({
+      sessionId: arcadeActions.sessionId,
+      actionId: arcadeActions.actionId,
+      resultEnc: arcadeActions.resultEnc,
+    })
+    .from(arcadeActions);
+  for (const row of actionRows) {
+    const id = `${row.sessionId}:${row.actionId}`;
+    check('ação do Arcade', id, () =>
+      crypto.decryptField(row.resultEnc, 'arcade_actions', 'result', id),
+    );
+  }
+
   console.log(
     `Conferidos: ${userRows.length} usuários, ${groupRows.length} grupos, ${folderRows.length} pastas, ` +
-      `${bankRows.length} simulados (e seus arquivos) e ${questionCount} questões.`,
+      `${bankRows.length} simulados (e seus arquivos), ${questionCount} questões e ` +
+      `${sessionRows.length} partidas do Arcade (${arcadeAttemptRows.length} respostas, ${actionRows.length} ações).`,
   );
   if (failures.length) {
     console.error(

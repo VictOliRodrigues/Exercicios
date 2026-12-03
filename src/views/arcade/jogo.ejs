@@ -1,0 +1,51 @@
+<%- include('../partials/head', { pageWidth: 1040 }) %>
+<% const manifest = entry.manifest; %>
+<nav class="breadcrumb" aria-label="Você está em">
+  <a href="/arcade">Arcade</a><span class="breadcrumb-separator" aria-hidden="true">›</span><a href="/arcade/campanhas/<%= manifest.id %>"><%= manifest.title %></a><span class="breadcrumb-separator" aria-hidden="true">›</span><span aria-current="page">Partida</span>
+</nav>
+<div class="page-header arcade-game-header">
+  <div>
+    <h1 class="title-lg"><%= manifest.title %></h1>
+    <div class="page-meta">
+      <% if (entry.isDemo) { %><span class="badge badge-warning">Demonstração · XP separado</span><% } %>
+      <span>Iniciada em <%= formatDateTimeAt(session.startedAt) %></span>
+    </div>
+  </div>
+  <div class="page-actions">
+    <a class="button button-secondary" href="/arcade">Voltar ao catálogo</a>
+    <form method="post" action="/arcade/sessoes/<%= session.id %>/abandonar" class="inline-form"
+          data-confirm="A partida termina aqui e fica no histórico como abandonada. Para jogar de novo, você começa uma partida nova."
+          data-confirm-title="Abandonar a partida?" data-confirm-button="Abandonar">
+      <input type="hidden" name="_csrf" value="<%= csrfToken() %>">
+      <button type="submit" class="button button-danger-outline">Abandonar</button>
+    </form>
+  </div>
+</div>
+
+<noscript>
+  <div class="alert alert-warning" role="alert">O jogo precisa de JavaScript para funcionar. Ative o JavaScript no navegador e recarregue a página. Sua partida está salva e pode ser retomada depois.</div>
+</noscript>
+
+<%# O navegador busca a visão pública na API: o HTML não traz desafios nem gabarito. %>
+<div class="arcade-game arcade-campaign-<%= manifest.id %>" data-arcade-game hidden
+     data-campaign="<%= manifest.id %>@<%= manifest.version %>"
+     data-view-url="/api/arcade/sessoes/<%= session.id %>"
+     data-action-url="/api/arcade/sessoes/<%= session.id %>/acoes"
+     data-csrf="<%= csrfToken() %>">
+  <p class="arcade-loading" data-arcade-status role="status" aria-live="polite">Carregando a partida…</p>
+  <div class="arcade-layout">
+    <aside class="arcade-side">
+      <section class="card arcade-progress-card" aria-labelledby="arcade-fases">
+        <h2 id="arcade-fases" class="arcade-side-title">Fases</h2>
+        <ol class="arcade-stages" data-arcade-stages></ol>
+        <p class="arcade-score" data-arcade-score></p>
+      </section>
+    </aside>
+    <div class="arcade-main">
+      <section class="arcade-scene" data-arcade-scene aria-label="Cena da campanha"></section>
+      <div class="arcade-feedback" data-arcade-feedback tabindex="-1"></div>
+      <section class="card arcade-play" data-arcade-play aria-live="polite"></section>
+    </div>
+  </div>
+</div>
+<%- include('../partials/foot') %>

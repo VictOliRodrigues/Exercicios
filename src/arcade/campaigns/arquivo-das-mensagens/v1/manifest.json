@@ -1,0 +1,65 @@
+{
+  "id": "arquivo-das-mensagens",
+  "version": 1,
+  "title": "O Arquivo das Mensagens",
+  "description": "Investigação na cidade medieval de Valmira: o arquivista sumiu e os documentos foram misturados. Recomponha papéis, decifre a rede de mensageiros e lacre o dossiê final. Ensina e avalia tipologia e gêneros textuais, elementos da comunicação e funções da linguagem.",
+  "subject": "Português",
+  "topics": [
+    "Tipologia textual",
+    "Gêneros textuais",
+    "Elementos da comunicação",
+    "Funções da linguagem"
+  ],
+  "status": "draft",
+  "sources": [
+    { "path": "conteudos/portugues/tipologia-textual/teoria.md", "description": "TT-01 a TT-09 e habilidades TT-H01 a TT-H06" },
+    { "path": "conteudos/portugues/tipologia-textual/exemplos.md", "description": "Exemplos T01 a T15, usados como exemplos resolvidos nas lições" },
+    { "path": "conteudos/portugues/tipologia-textual/referencias.md", "description": "Limites: injunção como categoria ampla; não cobrar a distinção instrução/prescrição" },
+    { "path": "conteudos/portugues/funcoes-da-linguagem/teoria.md", "description": "FL-01 a FL-09 e habilidades FL-H01 a FL-H06" },
+    { "path": "conteudos/portugues/funcoes-da-linguagem/exemplos.md", "description": "Exemplos F01 a F18, usados como exemplos resolvidos nas lições" },
+    { "path": "conteudos/portugues/funcoes-da-linguagem/referencias.md", "description": "Limites: canal em sentido didático; funções coexistem" }
+  ],
+  "skills": [
+    { "id": "tt-h01", "title": "Distinguir gênero de tipo" },
+    { "id": "tt-h02", "title": "Classificar sequências tipológicas" },
+    { "id": "tt-h03", "title": "Separar tipos vizinhos" },
+    { "id": "tt-h04", "title": "Predominância e sequências secundárias" },
+    { "id": "tt-h05", "title": "Tese e argumento" },
+    { "id": "tt-h06", "title": "Gênero, contexto e finalidade" },
+    { "id": "fl-h01", "title": "Elementos da comunicação" },
+    { "id": "fl-h02", "title": "Função e elemento em foco" },
+    { "id": "fl-h03", "title": "Função predominante da mensagem" },
+    { "id": "fl-h04", "title": "Código, canal, mensagem e referente" },
+    { "id": "fl-h05", "title": "Funções simultâneas e evidências" },
+    { "id": "fl-h06", "title": "Função, gênero e tipo como eixos distintos" }
+  ],
+  "stages": [
+    {
+      "id": "arquivo-desordenado",
+      "title": "Arquivo desordenado",
+      "description": "Classifique trechos pelos cinco tipos textuais, separe tipo de gênero, recomponha documentos rasgados e reconheça sequências mistas.",
+      "mechanics": ["classification", "matching", "multiple-choice", "ficha"],
+      "actions": ["estudar"]
+    },
+    {
+      "id": "rede-de-mensageiros",
+      "title": "Rede de mensageiros",
+      "description": "Identifique os seis elementos da comunicação e as seis funções da linguagem nas mensagens interceptadas, e marque as evidências de cada intenção.",
+      "mechanics": ["classification", "matching", "fill-blank", "marcar-evidencias", "ficha"],
+      "actions": ["estudar"],
+      "prerequisites": ["arquivo-desordenado"]
+    },
+    {
+      "id": "dossie-final",
+      "title": "O dossiê final",
+      "description": "Identifique tese e argumento, monte fichas de gênero, tipo e função e entregue o dossiê ao Conselho. Ele só é lacrado com 90% de acerto.",
+      "mechanics": ["classification", "matching", "multiple-choice", "fill-blank", "marcar-evidencias", "ficha"],
+      "actions": ["estudar", "entregar-dossie", "nova-tentativa", "selar-dossie"],
+      "prerequisites": ["rede-de-mensageiros"]
+    }
+  ],
+  "assets": {
+    "scripts": ["arquivo-das-mensagens.js"],
+    "styles": ["arquivo-das-mensagens.css"]
+  }
+}
